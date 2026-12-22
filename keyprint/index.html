@@ -6,6 +6,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Keyprint</title>
+<meta name="description" content="Nobody types the way you do. Type one line, see your rhythm drawn, then hear it played back as music.">
+<link rel="canonical" href="https://keyprint-six.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:title" content="Keyprint"><meta property="og:description" content="Nobody types the way you do. Type one line, see your rhythm drawn, then hear it played back as music.">
+<meta property="og:url" content="https://keyprint-six.vercel.app/"><meta property="og:image" content="https://keyprint-six.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23F4C95D' font-family='Georgia,serif'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
@@ -142,7 +148,7 @@
     <div class="target" id="target" aria-hidden="true"></div>
     <textarea id="cap" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the sentence shown"></textarea>
     <div class="pad-foot">
-      <span id="hint">Click here and start typing. Mistakes are fine, they are part of your print.</span>
+      <span id="hint">Tap here and start typing. Mistakes are fine, they are part of your print.</span>
       <span><b id="prog">0</b> of <b id="total">0</b></span>
     </div>
   </section>
@@ -460,7 +466,7 @@
 
   // Share
   const toast = msg => { $('toast').textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').textContent = '', 3500); };
-  function caption() { return `I type like a ${info.kind}: ${info.wpm} wpm, ${info.steady}% steady, and my longest pause was ${info.slow ? `between "${nice(info.slow.a)}" and "${nice(info.slow.b)}"` : 'nowhere'}. Nobody types the way you do. What's your keyprint?`; }
+  function caption() { return `I type like a ${info.kind}: ${info.wpm} wpm, ${info.steady}% steady, and my longest pause was ${info.slow ? `between "${nice(info.slow.a)}" and "${nice(info.slow.b)}"` : 'nowhere'}. Nobody types the way you do. What's your keyprint?${/claude/.test(location.hostname)?'':' '+location.origin}`; }
   $('copy').addEventListener('click', async () => {
     const text = caption();
     try { await navigator.clipboard.writeText(text); toast('Caption copied.'); }

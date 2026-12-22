@@ -6,11 +6,21 @@
     save: function (o) {
       var data = o && o.data, name = (o && o.filename) || 'download';
       var blob = data instanceof Blob ? data : new Blob([data == null ? '' : data]);
+      var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      if (touch && /^image\/(png|jpeg)/.test(blob.type) && navigator.canShare) {
+        try {
+          var file = new File([blob], name, { type: blob.type });
+          if (navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).then(function () { return { ok: true }; }, function (e) { return e && e.name === 'AbortError' ? { ok: true } : link(blob, name); });
+        } catch (e) {}
+      }
+      return link(blob, name);
+    }
+  };
+  function link(blob, name) {
       var url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       return Promise.resolve({ ok: true });
-    }
-  };
+  }
   window.claude = { use: function (n) { return Promise.resolve(n === 'downloads' ? downloads : null); } };
 })();

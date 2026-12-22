@@ -6,6 +6,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grain: a field guide to you</title>
+<meta name="description" content="The personality test for people who hate personality tests. 116 plain statements, 29 traits, one illustrated field guide to you.">
+<link rel="canonical" href="https://grain-mocha-nu.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:title" content="Grain: a field guide to you"><meta property="og:description" content="The personality test for people who hate personality tests. 116 plain statements, 29 traits, one illustrated field guide to you.">
+<meta property="og:url" content="https://grain-mocha-nu.vercel.app/"><meta property="og:image" content="https://grain-mocha-nu.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FBF5EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4B63F'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23191512' font-family='Georgia,serif'%3E≈%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,700;0,900;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -1718,7 +1724,7 @@ async function doCard(b) {
 $('dlCard').addEventListener('click', () => doCard($('dlCard')));
 async function doCap() {
   const d = RESULT.domains;
-  const txt = `I just found out I'm ${RESULT.A.name}. Curiosity ${d.O}, Discipline ${d.C}, Social energy ${d.E}, Warmth ${d.A}, Sensitivity ${d.N}. 116 questions, 29 traits, and a grey-areas page that read me way too well. What's your grain?`;
+  const txt = `I just found out I'm ${RESULT.A.name}. Curiosity ${d.O}, Discipline ${d.C}, Social energy ${d.E}, Warmth ${d.A}, Sensitivity ${d.N}. 116 questions, 29 traits, and a grey-areas page that read me way too well. What's your grain?${/claude/.test(location.hostname)?'':' '+location.origin}`;
   try { await navigator.clipboard.writeText(txt); toast('Caption copied.'); return; } catch {}
   const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
   let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove();

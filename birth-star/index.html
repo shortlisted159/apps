@@ -6,6 +6,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your birth star</title>
+<meta name="description" content="The light from the day you were born is still travelling. Tonight it is reaching a real star. Find out which one is yours.">
+<link rel="canonical" href="https://birth-star-iota.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:title" content="Your birth star"><meta property="og:description" content="The light from the day you were born is still travelling. Tonight it is reaching a real star. Find out which one is yours.">
+<meta property="og:url" content="https://birth-star-iota.vercel.app/"><meta property="og:image" content="https://birth-star-iota.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23F4C95D' font-family='Georgia,serif'%3E★%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
@@ -428,7 +434,7 @@
     if (nx) {
       const dleft = Math.max(0, Math.ceil((nx.date - now) / DAY_MS));
       const p = $('nextText'); p.innerHTML = '';
-      p.append('Next, your birthday light reaches ');
+      p.append(nx.star.name === s.name ? 'Your birthday light touches ' : 'Next, your birthday light reaches ');
       const b = document.createElement('b'); b.textContent = nx.star.name; p.append(b);
       p.append(` on ${fmtDate(nx.date)}. Put it in your calendar.`);
       $('nextDays').textContent = dleft.toLocaleString('en-GB');
@@ -443,9 +449,11 @@
     ask.classList.remove('gone'); target = null; dob.focus();
   });
 
+  // What the light is doing at that star, so a shared line is never early or late
+  function doing() { const d = (current.arrive - new Date()) / YEAR_MS; return Math.abs(d) < 0.5 ? 'is reaching' : d < 0 ? 'has just passed' : 'is closing in on'; }
   function caption() {
     const s = current.star;
-    return `The light that left Earth the day I was born is reaching ${s.name} right now, ${s.ly < 20 ? s.ly.toFixed(1) : Math.round(s.ly)} light years away in ${s.con}. Which star is yours?`;
+    return `The light that left Earth the day I was born ${doing()} ${s.name}, ${s.ly < 20 ? s.ly.toFixed(1) : Math.round(s.ly)} light years away in ${s.con}. Which star is yours?${/claude/.test(location.hostname)?'':' '+location.origin}`;
   }
 
   const toast = msg => { $('toast').textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').textContent = '', 3200); };
@@ -492,7 +500,7 @@
     g.textBaseline = 'alphabetic';
     g.fillStyle = 'rgba(245,235,221,0.72)';
     g.font = '300 38px "Newsreader", Georgia, serif';
-    wrap(g, 'The light that left Earth the day I was born is reaching', 90, 640, 860, 52);
+    wrap(g, `The light that left Earth the day I was born ${doing()}`, 90, 640, 860, 52);
 
     let size = 150; g.font = `italic 400 ${size}px "Bodoni Moda", Didot, Georgia, serif`;
     while (g.measureText(s.name).width > 900 && size > 60) { size -= 6; g.font = `italic 400 ${size}px "Bodoni Moda", Didot, Georgia, serif`; }
