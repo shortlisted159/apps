@@ -8,187 +8,25 @@
 <link rel="canonical" href="https://horizon-bice-iota.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="Horizon"><meta property="og:description" content="A black hole traced live in your browser. Drag to orbit it, turn gravity off, or hold to fall in.">
 <meta property="og:url" content="https://horizon-bice-iota.vercel.app/"><meta property="og:image" content="https://horizon-bice-iota.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#93A294">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23F2A93B' font-family='Georgia,serif'%3E◉%3C/text%3E%3C/svg%3E">
-<style>@font-face{font-family:"Archivo";src:url("archivo.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
 <style>
-  :root {
-    --void: #000000;
-    --ink: #F5EBDD;
-    --ink-dim: rgba(245, 235, 221, 0.62);
-    --amber: #E8A33D;
-    --gold: #F3C969;
-    --ember: #B8561E;
-    --glass: rgba(255, 238, 210, 0.055);
-    --glass-edge: rgba(243, 201, 105, 0.20);
-    --glass-hi: rgba(255, 244, 222, 0.10);
-    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-    --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --void: #000000;
-      --ink: #F5EBDD;
-      --glass: rgba(255, 238, 210, 0.055);
-    }
-  }
-  :root[data-theme="dark"] {
-    --void: #000000;
-    --ink: #F5EBDD;
-    --glass: rgba(255, 238, 210, 0.055);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--void); color: var(--ink); overflow: hidden; }
-  body { font-family: var(--body); -webkit-font-smoothing: antialiased; }
-
-  canvas#sky {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    display: block; touch-action: none; cursor: grab;
-  }
-  canvas#sky.dragging { cursor: grabbing; }
-
-  .veil {
-    position: fixed; inset: 0; background: var(--void); pointer-events: none;
-    transition: opacity 3.2s cubic-bezier(.2,.7,.2,1);
-  }
-  .veil.lifted { opacity: 0; }
-
-  .glass {
-    background: linear-gradient(160deg, var(--glass-hi), var(--glass) 55%);
-    border: 1px solid var(--glass-edge);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.08), 0 30px 60px -30px rgba(0,0,0,0.9);
-  }
-
-  .story {
-    position: fixed; left: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px);
-    width: min(400px, calc(100% - 32px));
-    padding: 26px 26px 22px; border-radius: 22px;
-    opacity: 0; transform: translateY(12px);
-    transition: opacity 1.4s ease 1.6s, transform 1.4s ease 1.6s;
-  }
-  .ready .story, .ready .clocks { opacity: 1; transform: none; }
-
-  h1 {
-    font-family: var(--display); font-weight: 700; font-size: clamp(40px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; color: #fff;
-    margin-bottom: 14px;
-  }
-  .lede { font-size: 17px; line-height: 1.55; font-weight: 300; color: var(--ink); max-width: 34ch; }
-  .hint { font-size: 14.5px; line-height: 1.5; color: var(--ink-dim);  margin-top: 10px; }
-
-  .controls { margin-top: 20px; display: grid; gap: 14px; }
-  .row { display: grid; grid-template-columns: 88px 1fr 42px; align-items: center; gap: 12px; }
-  .row label { font-size: 15px; color: var(--ink-dim); }
-  .row output { font-size: 14px; color: var(--gold); text-align: right; font-variant-numeric: tabular-nums; }
-
-  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; }
-  input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--ember), var(--gold)); border-radius: 2px; }
-  input[type=range]::-moz-range-track { height: 2px; background: linear-gradient(90deg, var(--ember), var(--gold)); border-radius: 2px; }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%;
-    background: #FFF1CF; box-shadow: 0 0 0 4px rgba(243,201,105,0.18), 0 0 16px rgba(243,201,105,0.7);
-  }
-  input[type=range]::-moz-range-thumb {
-    width: 14px; height: 14px; border: 0; border-radius: 50%;
-    background: #FFF1CF; box-shadow: 0 0 0 4px rgba(243,201,105,0.18), 0 0 16px rgba(243,201,105,0.7);
-  }
-
-  .fall {
-    margin-top: 20px; width: 100%; padding: 15px 20px; border-radius: 999px;
-    font-family: var(--display); font-weight: 600; font-size: 18px;
-    color: #1A0F02; border: 0; cursor: pointer; user-select: none; -webkit-user-select: none;
-    background: #fff;
-    box-shadow: 0 0 0 1px rgba(255,241,207,0.5) inset;
-    transition: transform .25s ease, box-shadow .25s ease;
-    touch-action: none;
-  }
-  .fall:hover { box-shadow: 0 0 0 1px rgba(255,241,207,0.6) inset; }
-  .fall.held { transform: scale(0.97); box-shadow: 0 0 0 1px rgba(255,241,207,0.7) inset, 0 0 70px 4px rgba(243,201,105,0.9); }
-
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-  .clocks {
-    position: fixed; right: clamp(16px, 3vw, 40px); top: clamp(16px, 3vw, 40px);
-    width: 290px; padding: 20px 22px; border-radius: 20px;
-    opacity: 0; transform: translateY(-10px);
-    transition: opacity 1.4s ease 2.1s, transform 1.4s ease 2.1s;
-  }
-  .clock { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .clock + .clock { margin-top: 6px; }
-  .clock span { font-size: 15px; color: var(--ink-dim); }
-  .clock strong {
-    font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1;
-    font-variant-numeric: tabular-nums lining-nums; color: var(--ink);
-  }
-  .clock.yours strong { color: var(--gold); }
-  .rule { height: 1px; background: linear-gradient(90deg, transparent, var(--glass-edge), transparent); margin: 14px 0 12px; }
-  .note { font-size: 14.5px; line-height: 1.5; color: var(--ink-dim); }
-  .note b { font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
-
-  .edge {
-    position: fixed; inset: 0; pointer-events: none;
-    box-shadow: inset 0 0 180px 40px rgba(232, 120, 40, 0);
-    transition: box-shadow 0.6s ease;
-  }
-
-  .fold { display: none; }
-  @media (max-width: 720px) {
-    .fold { display: block; position: absolute; right: 12px; top: 14px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-edge); background: rgba(0,0,0,.35); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
-    .story.small { padding-top: 12px; } .story.small h1 { font-size: 30px; margin: 4px 0; }
-    .story.small .lede, .story.small .hint, .story.small .controls { display: none; }
-    .story { padding: 18px 18px 16px; border-radius: 18px; }
-    h1 { font-size: 46px; margin-bottom: 8px; }
-    .lede { font-size: 15px; }
-    .hint { font-size: 13px; }
-    .controls { margin-top: 12px; gap: 8px; }
-    .fall { margin-top: 12px; padding: 12px; font-size: 18px; }
-    .clocks { width: calc(100% - 32px); left: 16px; right: 16px; padding: 14px 16px; }
-    .clock strong { font-size: 24px; }
-    .note { font-size: 13px; }
-    .rule { margin: 10px 0 8px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .veil, .story, .clocks { transition-duration: 0.01s; transition-delay: 0s; }
-  }
-</style>
-</head>
-<body>
-  <canvas id="sky" aria-label="A live rendering of a black hole with a glowing accretion disk bent by gravity"></canvas>
-  <div class="veil" id="veil"></div>
-  <div class="edge" id="edge"></div>
-
-  <aside class="clocks glass" aria-live="off">
-    <div class="clock"><span>Distant clock</span><strong id="tFar">0:00.0</strong></div>
-    <div class="clock yours"><span>Your clock</span><strong id="tYou">0:00.0</strong></div>
-    <div class="rule"></div>
-    <p class="note">You are <b id="dist">22.0</b> horizon radii out. One second for you is <b id="factor">1.02</b> seconds far away.</p>
-  </aside>
-
-  <section class="story glass">
-    <h1>Horizon</h1>
-    <button class="fold" id="fold" type="button" aria-expanded="true">Hide the words</button>
-    <p class="lede">A black hole, traced live by bending every ray of light around it. The glowing disk behind it is lifted into view by gravity, and one side burns brighter because it is rushing toward you.</p>
-    <p class="hint">Drag to orbit. Scroll to zoom. Turn gravity off to see what you would see without it.</p>
-
-    <div class="controls">
-      <div class="row">
-        <label for="grav">Gravity</label>
-        <input type="range" id="grav" min="0" max="100" value="100">
-        <output id="gravOut" for="grav">100%</output>
-      </div>
-      <div class="row">
-        <label for="heat">Disk heat</label>
-        <input type="range" id="heat" min="20" max="160" value="100">
-        <output id="heatOut" for="heat">100%</output>
-      </div>
-    </div>
-
-    <button class="fall" id="fall" type="button">Hold to fall in</button>
-  </section>
-
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--wall:#93A294;--wall2:#7C8C7E;--dark:#1D2621;--cream:#F2EFDF;--red:#C8321E}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{min-height:100dvh;background:var(--wall);background-image:linear-gradient(#ffffff1f,#00000014);color:var(--dark);font:500 18px/1.45 Archivo,system-ui,sans-serif;display:grid;gap:22px;padding:18px 18px 34px;align-content:start}
+.hatch{position:relative;width:min(100%,86dvh);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,#0000 43.9%,#5a665c 44%,#AEBBAF 44.8%,#C9D3C8 46.5%,#8E9C90 49.4%,#6d7a6f 50%);filter:drop-shadow(0 12px 12px #0006)}.hatch>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pane{position:absolute;inset:6%;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 7px #161c18}#sky{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#sky.dragging{cursor:grabbing}.pane::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 34px 8px #000c;background:linear-gradient(125deg,#ffffff1c 8%,#fff0 26%,#fff0 60%,#ffffff0d 74%,#fff0 80%)}#edge{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,#0000 40%,#e8782866)}#veil{position:absolute;inset:0;background:#000;transition:opacity 2.4s;pointer-events:none}.lifted{opacity:0}
+.board{display:grid;gap:20px;align-content:center}h1{font-size:clamp(46px,7vh,76px);font-weight:900;font-stretch:75%;letter-spacing:-.045em;line-height:.9}.lede{max-width:44ch;margin-top:12px}
+@media(max-width:480px){figure{width:84px!important}.gap b{font-size:24px!important}.gap{font-size:17px!important}}.watches{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:center}figure{width:92px}figure svg{width:100%;display:block;filter:drop-shadow(0 5px 5px #0005)}figcaption{text-align:center;font-weight:700;font-size:16px;margin-top:4px}.gap{font-size:19px;line-height:1.35}.gap b{display:block;font-size:30px;font-weight:900;font-stretch:80%;letter-spacing:-.025em;line-height:1.05}.gap button{border:0;background:none;font:600 16px Archivo;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:40px;cursor:pointer}
+.panel{background:var(--dark);color:var(--cream);border-radius:10px;padding:18px 18px 20px;display:grid;gap:14px;box-shadow:inset 0 2px 0 #ffffff2b,0 5px 0 #5F6D61}.panel p b{font-weight:800}.row{display:grid;grid-template-columns:84px 1fr 52px;gap:14px;align-items:center;font-weight:600}output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:#000;box-shadow:0 1px 0 #ffffff40}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:40px;margin-top:-16px;border-radius:4px;background:linear-gradient(90deg,#DDD9C8 44%,#1D2621 44% 56%,#DDD9C8 56%);box-shadow:0 4px 6px #000a}input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#000}input[type=range]::-moz-range-thumb{width:22px;height:40px;border:0;border-radius:4px;background:#DDD9C8}
+#fall{min-height:66px;border:0;border-radius:8px;background:var(--red);color:#fff;font:900 25px Archivo;font-stretch:80%;letter-spacing:-.01em;box-shadow:0 7px 0 #7E1B0D,0 10px 10px #0007;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;margin:2px 0 8px;border-block:0}#fall.held{transform:translateY(6px);box-shadow:0 1px 0 #7E1B0D}#fall:disabled{background:#666;box-shadow:none}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:960px){body{grid-template-columns:minmax(0,1.25fr) minmax(380px,460px);gap:44px;padding:18px 40px;align-content:center;align-items:center;min-height:100dvh}.hatch{width:min(100%,94dvh)}}
+</style></head><body>
+<div class="hatch"><div class="pane"><canvas id="sky" aria-label="A black hole seen through the window. Its glowing disk is bent up and over it by gravity"></canvas><div id="edge"></div><div id="veil"></div></div><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#5F6D61"><circle cx="50" cy="2.9" r="1.05" transform="rotate(0.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(22.5 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(45.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(67.5 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(90.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(112.5 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(135.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(157.5 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(180.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(202.5 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(225.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(247.5 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(270.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(292.5 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(315.0 50 50)"/><circle cx="50" cy="2.9" r="1.05" transform="rotate(337.5 50 50)"/></g><g fill="#D6DED5" transform="translate(-.25 -.3) scale(1)" opacity=".55"><circle cx="50" cy="2.9" r=".45" transform="rotate(0.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(22.5 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(45.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(67.5 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(90.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(112.5 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(135.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(157.5 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(180.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(202.5 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(225.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(247.5 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(270.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(292.5 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(315.0 50 50)"/><circle cx="50" cy="2.9" r=".45" transform="rotate(337.5 50 50)"/></g></svg></div>
+<main class="board"><div><h1>Horizon</h1><p class="lede">That is a black hole outside. The ring over the top is really the back of its disk: gravity bends the light up and over so you can see behind it.</p></div>
+<div class="watches"><figure><svg viewBox="-70 -110 140 220" id="tFar" role="img" aria-label="Home"><path d="M-27-110h54l9 62h-72zM-27 110h54l9-62h-72z" fill="#7A4A26"/><path d="M-19-110v54M19-110v54M-19 110v-54M19 110v-54" stroke="#fff" stroke-opacity=".35" stroke-dasharray="5 4"/><rect x="56" y="-7" width="11" height="14" rx="2" fill="#B9BDB9"/><circle r="59" fill="#D5D8D3"/><circle r="55" fill="#8D938E"/><circle r="51" fill="#F2EFDF"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(0)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(6)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(12)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(18)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(24)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(30)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(36)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(42)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(48)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(54)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(60)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(66)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(72)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(78)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(84)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(90)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(96)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(102)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(108)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(114)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(120)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(126)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(132)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(138)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(144)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(150)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(156)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(162)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(168)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(174)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(180)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(186)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(192)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(198)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(204)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(210)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(216)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(222)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(228)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(234)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(240)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(246)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(252)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(258)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(264)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(270)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(276)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(282)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(288)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(294)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(300)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(306)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(312)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(318)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(324)"/><path d="M0-45V-38" stroke="#1D2621" stroke-width="2.6" transform="rotate(330)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(336)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(342)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(348)"/><path d="M0-44V-41" stroke="#1D2621" stroke-width="1" transform="rotate(354)"/><g fill="#1D2621" font-family="Archivo,sans-serif" font-weight="700" font-size="11" text-anchor="middle"><text y="-26">12</text><text x="30" y="4">3</text><text y="34">6</text><text x="-30" y="4">9</text></g><path class="hr" d="M0 8V-24" stroke="#1D2621" stroke-width="5" stroke-linecap="round"/><path class="min" d="M0 8V-37" stroke="#1D2621" stroke-width="3.4" stroke-linecap="round"/><path class="sec" d="M0 13V-43" stroke="#C8321E" stroke-width="1.8" stroke-linecap="round"/><circle r="3.6" fill="#C8321E"/></svg><figcaption>Home</figcaption></figure><figure><svg viewBox="-70 -110 140 220" id="tYou" role="img" aria-label="You"><path d="M-27-110h54l9 62h-72zM-27 110h54l9-62h-72z" fill="#1D2621"/><path d="M-19-110v54M19-110v54M-19 110v-54M19 110v-54" stroke="#fff" stroke-opacity=".35" stroke-dasharray="5 4"/><rect x="56" y="-7" width="11" height="14" rx="2" fill="#B9BDB9"/><circle r="59" fill="#D5D8D3"/><circle r="55" fill="#8D938E"/><circle r="51" fill="#1D2621"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(0)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(6)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(12)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(18)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(24)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(30)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(36)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(42)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(48)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(54)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(60)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(66)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(72)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(78)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(84)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(90)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(96)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(102)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(108)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(114)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(120)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(126)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(132)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(138)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(144)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(150)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(156)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(162)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(168)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(174)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(180)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(186)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(192)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(198)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(204)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(210)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(216)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(222)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(228)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(234)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(240)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(246)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(252)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(258)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(264)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(270)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(276)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(282)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(288)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(294)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(300)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(306)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(312)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(318)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(324)"/><path d="M0-45V-38" stroke="#F2EFDF" stroke-width="2.6" transform="rotate(330)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(336)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(342)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(348)"/><path d="M0-44V-41" stroke="#F2EFDF" stroke-width="1" transform="rotate(354)"/><g fill="#F2EFDF" font-family="Archivo,sans-serif" font-weight="700" font-size="11" text-anchor="middle"><text y="-26">12</text><text x="30" y="4">3</text><text y="34">6</text><text x="-30" y="4">9</text></g><path class="hr" d="M0 8V-24" stroke="#F2EFDF" stroke-width="5" stroke-linecap="round"/><path class="min" d="M0 8V-37" stroke="#F2EFDF" stroke-width="3.4" stroke-linecap="round"/><path class="sec" d="M0 13V-43" stroke="#F2A53A" stroke-width="1.8" stroke-linecap="round"/><circle r="3.6" fill="#F2A53A"/></svg><figcaption>You</figcaption></figure><div class="gap">You are now<b id="younger">less than a second</b>younger than your friends at home. <button type="button" id="back">Set both to the same time</button></div></div>
+<div class="panel"><p>You are <b id="dist"></b>. Each second here is <b id="factor">1.02</b> seconds at home.</p><button id="fall" type="button">Hold to fall</button><div class="row"><label for="grav">Gravity</label><input type="range" id="grav" min="0" max="100" value="100"><output id="gravOut" for="grav">100%</output></div><div class="row"><label for="heat">Heat</label><input type="range" id="heat" min="20" max="160" value="100"><output id="heatOut" for="heat">100%</output></div><p style="font-size:16px">Drag the view to look round it. Scroll to move closer. Turn gravity off to see what light would do without it.</p></div></main>
 <script>
 (() => {
   const canvas = document.getElementById('sky');
@@ -196,7 +34,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!gl) {
-    document.querySelector('.lede').textContent = 'This page needs WebGL to trace light around the black hole. Open it in a current version of Chrome, Safari, Firefox, or Edge.';
+    document.querySelector('.lede').textContent = 'The window is dark because this browser cannot run WebGL, which draws the light. Try a current Chrome, Safari, Firefox or Edge.'; document.getElementById('fall').disabled = true;
     document.body.classList.add('ready');
     document.getElementById('veil').classList.add('lifted');
     return;
@@ -327,14 +165,14 @@
   ['uRes','uTime','uCam','uFwd','uRight','uUp','uGrav','uHeat'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
 
   // Resolution management
-  let scale = window.innerWidth < 720 ? 0.5 : 0.7;
+  let scale = window.innerWidth < 720 ? 0.6 : 0.75;
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   function resize(){
-    canvas.width = Math.max(2, Math.floor(window.innerWidth * dpr * scale));
-    canvas.height = Math.max(2, Math.floor(window.innerHeight * dpr * scale));
+    const b = canvas.parentElement.clientWidth || 300;
+    canvas.width = canvas.height = Math.max(2, Math.floor(b * dpr * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
-  window.addEventListener('resize', resize);
+  new ResizeObserver(resize).observe(canvas.parentElement);
   resize();
 
   // Camera state
@@ -368,10 +206,11 @@
   grav.addEventListener('input', () => { gravVal = grav.value / 100; gravOut.textContent = grav.value + '%'; });
   heat.addEventListener('input', () => { heatVal = heat.value / 100; heatOut.textContent = heat.value + '%'; });
 
+  document.getElementById('back').addEventListener('click', () => { farT = youT = 0; });
   const fallBtn = document.getElementById('fall');
-  { const f = document.getElementById('fold'), st = document.querySelector('.story'); f.addEventListener('click', () => { const s = st.classList.toggle('small'); f.textContent = s ? 'Show the words' : 'Hide the words'; f.setAttribute('aria-expanded', !s); }); }
-  const startFall = e => { if (e) e.preventDefault(); falling = true; fallBtn.classList.add('held'); fallBtn.textContent = 'Falling'; };
-  const stopFall = () => { falling = false; fallBtn.classList.remove('held'); fallBtn.textContent = 'Hold to fall in'; };
+  fallBtn.addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('visibilitychange', () => { if (document.hidden) stopFall(); });
+  const startFall = e => { if (e) e.preventDefault(); falling = true; fallBtn.classList.add('held'); fallBtn.textContent = 'Let go to climb back'; };
+  const stopFall = () => { falling = false; fallBtn.classList.remove('held'); fallBtn.textContent = 'Hold to fall'; };
   fallBtn.addEventListener('pointerdown', startFall);
   fallBtn.addEventListener('pointerup', stopFall);
   fallBtn.addEventListener('pointerleave', stopFall);
@@ -388,6 +227,7 @@
   const distEl = document.getElementById('dist'), factorEl = document.getElementById('factor');
   const edge = document.getElementById('edge');
   let farT = 0, youT = 0;
+  const younger = document.getElementById('younger'), hands = (w, t) => { const s = t + 36600; w.querySelector('.sec').setAttribute('transform', `rotate(${(t % 60) * 6})`); w.querySelector('.min').setAttribute('transform', `rotate(${s / 10 % 360})`); w.querySelector('.hr').setAttribute('transform', `rotate(${s / 120 % 360})`); };
   const fmt = s => { const m = Math.floor(s / 60); const r = s - m * 60; return m + ':' + (r < 10 ? '0' : '') + r.toFixed(1); };
 
   // Intro
@@ -444,18 +284,15 @@
     farT += dt / rate;
     youT += dt;
     if (++uiTick % 3 === 0){
-      tFar.textContent = fmt(farT);
-      tYou.textContent = fmt(youT);
-      distEl.textContent = dist.toFixed(dist < 2 ? 3 : 1);
-      factorEl.textContent = (1 / rate).toFixed(2);
-      const glow = Math.max(0, Math.min(1, (4 - dist) / 3));
-      edge.style.boxShadow = `inset 0 0 ${180 + glow * 120}px ${40 + glow * 60}px rgba(232, 120, 40, ${glow * 0.35})`;
+      hands(tFar, farT); hands(tYou, youT);
+      distEl.textContent = dist < 1.1 ? 'almost at the edge' : (dist - 1 < 2 ? (dist - 1).toFixed(2) : (dist - 1).toFixed(0)) + ' times its own radius above the edge';
+      factorEl.textContent = (1 / rate).toFixed(rate < .5 ? 1 : 2);
+      const gap = farT - youT; younger.textContent = gap < 1 ? 'less than a second' : gap < 90 ? Math.floor(gap) + (Math.floor(gap) === 1 ? ' second' : ' seconds') : (gap / 60).toFixed(1) + ' minutes';
+      edge.style.opacity = Math.max(0, Math.min(1, (4 - dist) / 3));
     }
 
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
