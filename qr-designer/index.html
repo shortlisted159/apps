@@ -8,323 +8,76 @@
 <title>QR Designer</title>
 <meta name="description" content="Good-looking QR codes for UPI payments and links that still scan. Every design is read back before you download it. Free, no sign-up.">
 <link rel="canonical" href="https://qr-designer-omega.vercel.app/">
-<meta property="og:type" content="website"><meta property="og:title" content="QR Designer"><meta property="og:description" content="Good-looking QR codes for UPI payments and links that still scan. Every design is read back before you download it. Free, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:title" content="UPI QR standees worth putting on the counter"><meta property="og:description" content="Good-looking QR codes for UPI payments and links that still scan. Every design is read back before you download it. Free, no sign-up.">
 <meta property="og:url" content="https://qr-designer-omega.vercel.app/"><meta property="og:image" content="https://qr-designer-omega.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FFFFFF">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#BFDCD2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1D22'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23fff' font-family='Georgia,serif'%3E▣%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=DM+Serif+Display&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<script src="vendor/qrcode.js"></script>
-<script src="vendor/jsQR.js"></script>
 <style>
-  :root{
-    --paper:#F2F3F0; --ink:#1B1D22; --ink-60:#5B5E66; --ink-30:#B9BCC2;
-    --line:#DDDFD9; --card-surface:#FFFFFF; --accent:#0E5A4A;
-    --ok:#0E5A4A; --bad:#B3261E;
-    --mono:'Spline Sans Mono',ui-monospace,monospace;
-    --body:'Instrument Sans',system-ui,-apple-system,sans-serif;
-    --display:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{font-family:var(--body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
-  .app{display:grid;grid-template-columns:392px 1fr;min-height:100vh}
-
-  .panel{background:var(--card-surface);border-right:1px solid var(--line);padding:28px 26px 48px;overflow-y:auto;max-height:100vh}
-  .brand{margin-bottom:22px}
-  .brand h1{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-0.02em;line-height:1.1}
-  .brand p{color:var(--ink-60);font-size:.82rem;margin-top:5px}
-  .group{border-top:1px solid var(--line);padding:18px 0}
-  .group:last-of-type{border-bottom:1px solid var(--line)}
-  .group-label{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-60);margin-bottom:12px}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:.78rem;font-weight:600;margin-bottom:5px}
-  .field input[type=text],.field input[type=number],.field textarea{
-    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;
-    font-family:var(--body);font-size:.88rem;background:#FBFBFA;color:var(--ink);
-  }
-  .field textarea{resize:vertical;min-height:64px;font-family:var(--mono);font-size:.8rem}
-  .field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-  .hint{font-size:.7rem;color:var(--ink-60);margin-top:4px}
-  .hint.err{color:var(--bad)}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .seg{display:flex;gap:6px;flex-wrap:wrap}
-  .seg button{
-    flex:1;min-width:0;padding:8px 6px;border:1px solid var(--line);background:#FBFBFA;border-radius:9px;
-    font-family:var(--body);font-size:.74rem;font-weight:500;color:var(--ink-60);cursor:pointer;transition:all .12s;white-space:nowrap;
-  }
-  .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-  .seg.wrap5 button{flex:1 1 30%}
-  .themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .theme-chip{aspect-ratio:1;border-radius:10px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;padding:0}
-  .theme-chip.on{border-color:var(--ink)}
-  .theme-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-  .theme-chip .half{position:absolute;inset:0}
-  .theme-chip .dot{position:absolute;width:38%;height:38%;border-radius:50%;left:31%;top:31%}
-  .colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .colors .field label{font-size:.7rem}
-  input[type=color]{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;background:#FBFBFA;padding:3px;cursor:pointer}
-  .check-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-  .check-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);cursor:pointer}
-  .check-row label{font-size:.78rem;font-weight:600;margin:0;cursor:pointer}
-  .eye-color{width:90px!important}
-  .badge-row{display:flex;gap:6px;align-items:center}
-  .badge-row input[type=text]{width:80px}
-  .file-label{display:inline-block;padding:8px 12px;border:1px dashed var(--ink-30);border-radius:9px;font-size:.76rem;color:var(--ink-60);cursor:pointer}
-  .file-label:hover{border-color:var(--ink);color:var(--ink)}
-  input[type=file]{display:none}
-  .actions{margin-top:22px;display:flex;flex-direction:column;gap:10px}
-  .btn{width:100%;padding:13px;border-radius:11px;border:none;font-family:var(--body);font-weight:600;font-size:.92rem;cursor:pointer;transition:transform .1s,opacity .15s}
-  .btn:active{transform:scale(.985)}
-  .btn-primary{background:var(--ink);color:#fff}
-  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .copied{font-size:.72rem;color:var(--accent);text-align:center;min-height:1em;word-break:break-all}
-
-  .scan-pill{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:11px;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#FBFBFA;color:var(--ink-60)}
-  .scan-pill .led{width:9px;height:9px;border-radius:50%;background:var(--ink-30);flex:none}
-  .scan-pill.ok{border-color:rgba(14,90,74,.35);background:rgba(14,90,74,.06);color:var(--ok)}
-  .scan-pill.ok .led{background:var(--ok)}
-  .scan-pill.bad{border-color:rgba(179,38,30,.35);background:rgba(179,38,30,.06);color:var(--bad)}
-  .scan-pill.bad .led{background:var(--bad)}
-  .scan-pill small{display:block;font-weight:400;font-size:.7rem;margin-top:2px}
-
-  .stage{
-    display:flex;align-items:center;justify-content:center;padding:48px 32px;position:relative;background:var(--paper);
-    background-image:linear-gradient(to right, rgba(27,29,34,.05) 1px, transparent 1px),linear-gradient(to bottom, rgba(27,29,34,.05) 1px, transparent 1px);
-    background-size:28px 28px;
-  }
-  .stage::after{
-    content:'live preview · exports at 3× / vector';
-    position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
-    font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-30);
-  }
-  #preview{width:auto;height:auto;max-width:min(420px,90%);max-height:78vh;filter:drop-shadow(0 18px 40px rgba(27,29,34,.18))}
-  @media (max-width:880px){
-    .app{grid-template-columns:1fr}
-    .stage{order:-1;padding:36px 20px 44px;min-height:56vh}
-    .panel{max-height:none;border-right:none;border-top:1px solid var(--line)}
-    #preview{max-width:min(320px,88%);max-height:64vh}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
+@font-face{font-family:Yatra;src:url(yatra.woff2) format("woff2")}@font-face{font-family:Limelight;src:url(limelight.woff2) format("woff2")}@font-face{font-family:Rammetto;src:url(rammetto.woff2) format("woff2")}@font-face{font-family:Kalam;src:url(kalam.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Fraunces;src:url(fraunces.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#23302C;--soft:#55645F;--ln:#CBD8D2;--pg:#F7FAF8;--ac:#B53A1E}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{font:400 17px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--pg)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid #1D5FBF;outline-offset:2px}
+h1{font:800 clamp(34px,8vw,46px)/1 Bricolage,sans-serif;letter-spacing:-.035em}h2{font:800 22px/1.1 Bricolage,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+.app{display:grid}.stage{position:relative;overflow:hidden;min-height:480px;display:grid;place-items:end center}#shop,#shop svg{position:absolute;inset:0;width:100%;height:100%}
+#stand{position:relative;margin-bottom:54px;filter:drop-shadow(0 16px 12px #3a200a66)}#stand canvas{display:block;height:360px;width:auto;border-radius:5px}#stand::after{content:"";position:absolute;left:-9%;right:-9%;bottom:-20px;height:26px;border-radius:5px;background:linear-gradient(#ffffffe6,#dfe9eccc);box-shadow:0 5px 0 #a9bcc2}#stand.story canvas{height:390px}#stand.plain canvas{height:300px}
+.panel{padding:26px 20px 40px;display:grid;gap:30px;align-content:start}.panel>p{color:var(--soft)}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.theme-chip{padding:0;font-size:14.5px;font-weight:600;line-height:1.2}.theme-chip canvas{display:block;width:100%;border-radius:4px;margin-bottom:6px;box-shadow:0 2px 6px #0003}.theme-chip.on canvas{outline:4px solid var(--ink);outline-offset:2px}
+label,.lb{display:block;font-weight:600;font-size:16px;margin-bottom:5px}label i,.hint{font-style:normal;font-weight:400;color:var(--soft)}.hint{font-size:15px;margin-top:6px}.hint.err{color:#B3261E;font-weight:600}.field+.field,.row2,.colors,.field+.colors{margin-top:14px}input[type=text],input[type=number],textarea{width:100%;min-height:50px;border:1.5px solid #8FA39B;border-radius:6px;background:#fff;padding:0 13px;font-size:17px}textarea{padding:11px 13px;min-height:96px;resize:vertical;display:block}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}input[type=color]{width:100%;height:46px;border:1.5px solid #8FA39B;border-radius:6px;padding:4px;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;min-height:46px;padding:0 12px;border-radius:6px;background:#E4ECE8;font-weight:600;font-size:15.5px;white-space:nowrap}.seg .on{background:var(--ink);color:#fff}
+details{border-block:1.5px solid var(--ln);padding:4px 0}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font:800 20px Bricolage,sans-serif;letter-spacing:-.02em}summary::after{content:"+";margin-left:auto;font-size:26px}details[open] summary::after{content:"−"}.in{display:grid;gap:20px;padding:6px 0 20px}.check-row{display:flex;gap:10px;align-items:center;margin-top:12px}.check-row label{margin:0}.check-row input[type=checkbox]{width:22px;height:22px}.eye-color{width:70px!important}.badge-row input{max-width:120px}
+.actions{display:grid;gap:10px}.btn{min-height:56px;border-radius:7px;font-weight:700;font-size:17px;padding:0 16px}.btn-primary{background:var(--ac);color:#fff;font-size:19px;min-height:62px}.btn-ghost{box-shadow:inset 0 0 0 2px var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnk{text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:600}.scan-pill{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-weight:700;min-height:48px}.scan-pill small{display:block;font-weight:400;font-size:15px;color:var(--soft)}.led{width:16px;height:16px;border-radius:50%;background:#B9C6C0}.ok .led{background:#1D9A53}.bad .led{background:#D3301F}.copied{min-height:1.5em;font-weight:600;color:var(--ac)}
+@media(max-width:899px){.stage{position:sticky;top:0;z-index:3;min-height:0;height:300px}#stand{margin-bottom:34px}#stand canvas,#stand.story canvas{height:236px}#stand.plain canvas{height:180px}.panel{position:relative;z-index:4;background:var(--pg)}}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) 480px;height:100dvh}.stage{order:0;height:100dvh}.panel{overflow:auto;padding:34px 34px 60px}#stand{margin-bottom:12vh}#stand canvas{height:min(66vh,700px)}#stand.story canvas{height:min(74vh,780px)}#stand.plain canvas{height:min(46vh,460px)}}
+</style></head><body>
 <div class="app">
-
+  <main class="stage"><div id="shop"></div><div id="stand" class="card"><canvas id="preview" width="1080" height="1500" aria-label="Your QR standee"></canvas></div></main>
   <aside class="panel">
-    <div class="brand">
-      <h1>QR Designer</h1>
-      <p>UPI, links, or anything. Styled, scan-verified, print-ready.</p>
-    </div>
-
-    <div class="group">
-      <div class="group-label">Content</div>
-      <div class="field">
-        <div class="seg" id="modeSeg" role="group" aria-label="QR content type">
-          <button data-v="upi" class="on">UPI payment</button>
-          <button data-v="link">Link</button>
-          <button data-v="text">Anything</button>
-        </div>
-      </div>
-
-      <div id="upiFields">
-        <div class="field">
-          <label for="vpa">UPI ID</label>
-          <input type="text" id="vpa" value="" placeholder="yourname@okhdfcbank" inputmode="email" autocapitalize="off" autocomplete="off" spellcheck="false">
-          <div class="hint" id="vpaHint">This goes into the QR, so double-check it before printing.</div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="amount">Amount ₹ <span style="font-weight:400;color:var(--ink-60)">(optional)</span></label>
-            <input type="number" id="amount" min="1" step="0.01" placeholder="Payer decides">
-          </div>
-          <div class="field">
-            <label for="note">Note <span style="font-weight:400;color:var(--ink-60)">(optional)</span></label>
-            <input type="text" id="note" maxlength="40" placeholder="e.g. Chai fund">
-          </div>
-        </div>
-      </div>
-
-      <div id="linkFields" style="display:none">
-        <div class="field">
-          <label for="linkIn">URL</label>
-          <input type="text" id="linkIn" placeholder="https://your-site.com" spellcheck="false">
-          <div class="hint">https:// is added automatically if missing.</div>
-        </div>
-      </div>
-
-      <div id="textFields" style="display:none">
-        <div class="field">
-          <label for="textIn">Text payload</label>
-          <textarea id="textIn" placeholder="WiFi password, contact card, a secret note…"></textarea>
-          <div class="hint" id="textHint">Longer text makes a denser QR. Keep it short for easy scanning.</div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="payee">Card title</label>
-        <input type="text" id="payee" value="" placeholder="Your name or shop" maxlength="40">
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-label">Format</div>
-      <div class="seg" id="layoutSeg" role="group" aria-label="Format">
-        <button data-v="card" class="on">Card</button>
-        <button data-v="story">Story</button>
-        <button data-v="a4">A4 standee</button>
-        <button data-v="plain">QR only</button>
-      </div>
-      <div class="hint" style="margin-top:8px">Card 1080×1500 · Story 1080×1920 (WhatsApp/IG) · A4 prints edge-to-edge · QR only is square.</div>
-    </div>
-
-    <div class="group">
-      <div class="group-label">Theme</div>
-      <div class="themes" id="themes" role="group" aria-label="Card themes"></div>
-      <div class="colors" style="margin-top:12px">
-        <div class="field"><label for="c1">Pattern A</label><input type="color" id="c1" value="#0E5A4A"></div>
-        <div class="field"><label for="c2">Pattern B</label><input type="color" id="c2" value="#103B5C"></div>
-        <div class="field"><label for="cbg">Card</label><input type="color" id="cbg" value="#F6EFE4"></div>
-      </div>
-      <div class="hint" style="margin-top:8px">Light pattern colours are darkened inside the code, so phones can read it.</div>
-      <div class="field">
-        <label>Card texture</label>
-        <div class="seg" id="texSeg" role="group" aria-label="Card texture">
-          <button data-v="none" class="on">Plain</button>
-          <button data-v="dots">Polka</button>
-          <button data-v="lines">Stripes</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-label">QR pattern</div>
-      <div class="field">
-        <label>Module shape</label>
-        <div class="seg wrap5" id="dotSeg" role="group" aria-label="Module shape">
-          <button data-v="rounded" class="on">Rounded</button>
-          <button data-v="dots">Dots</button>
-          <button data-v="leaf">Leaf</button>
-          <button data-v="diamond">Diamond</button>
-          <button data-v="square">Square</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Gradient direction</label>
-        <div class="seg" id="gradSeg" role="group" aria-label="Gradient direction">
-          <button data-v="diag" class="on">Diagonal</button>
-          <button data-v="horiz">Across</button>
-          <button data-v="vert">Down</button>
-          <button data-v="radial">Radial</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Corner eyes</label>
-        <div class="seg" id="eyeSeg" role="group" aria-label="Eye shape">
-          <button data-v="rounded" class="on">Rounded</button>
-          <button data-v="circle">Circle</button>
-          <button data-v="square">Square</button>
-        </div>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="eyeCustomChk">
-        <label for="eyeCustomChk">Separate eye color</label>
-        <input type="color" id="eyeColorIn" class="eye-color" value="#1B1D22" style="display:none">
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-label">Centre badge</div>
-      <div class="field">
-        <div class="seg" id="badgeSeg" role="group" aria-label="Centre badge type">
-          <button data-v="none">None</button>
-          <button data-v="emoji" class="on">Emoji</button>
-          <button data-v="initials">Initials</button>
-          <button data-v="logo">Logo</button>
-        </div>
-      </div>
-      <div class="field badge-row" id="emojiRow">
-        <label for="emojiIn" style="margin:0">Emoji</label>
-        <input type="text" id="emojiIn" value="🌸" maxlength="4" style="text-align:center;font-size:1.1rem">
-      </div>
-      <div class="field badge-row" id="initialsRow" style="display:none">
-        <label for="initialsIn" style="margin:0">Letters</label>
-        <input type="text" id="initialsIn" value="S" maxlength="2" style="text-align:center;text-transform:uppercase">
-      </div>
-      <div class="field" id="logoRow" style="display:none">
-        <label class="file-label" for="logoIn">Upload a logo (PNG/JPG)</label>
-        <input type="file" id="logoIn" accept="image/*">
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-label">Card text &amp; type</div>
-      <div class="field">
-        <label>Title typeface</label>
-        <div class="seg" id="fontSeg" role="group" aria-label="Title typeface">
-          <button data-v="grotesque" class="on">Grotesque</button>
-          <button data-v="serif">Serif</button>
-          <button data-v="script">Handwritten</button>
-        </div>
-      </div>
-      <div class="field">
-        <label for="eyebrowIn">Top line <span style="font-weight:400;color:var(--ink-60)">(blank = auto)</span></label>
-        <input type="text" id="eyebrowIn" maxlength="36" placeholder="SCAN TO PAY">
-      </div>
-      <div class="field">
-        <label for="footerIn">Bottom line <span style="font-weight:400;color:var(--ink-60)">(blank = auto)</span></label>
-        <input type="text" id="footerIn" maxlength="64" placeholder="Works with any UPI app · GPay · PhonePe · Paytm · BHIM">
-        <div class="hint">Use this for other languages too, e.g. "স্ক্যান করে পেমেন্ট করুন".</div>
-      </div>
-    </div>
-
-    <div class="actions">
-      <div class="scan-pill" id="scanPill" role="status" aria-live="polite">
-        <span class="led"></span>
-        <span id="scanMsg">Running scan check…</span>
-      </div>
-      <button class="btn btn-primary" id="dl">Download PNG (3× print)</button>
-      <button class="btn btn-ghost" id="dlSheet">Download 4 cards on one A4 sheet</button>
-      <button class="btn btn-ghost" id="dlSvg">Download SVG (vector QR)</button>
-      <button class="btn btn-ghost" id="copyLink">Copy UPI link</button>
-      <button class="btn btn-ghost" id="forget" hidden>Forget my saved design</button>
-      <div class="copied" id="copiedMsg"></div>
-    </div>
+    <div><h1>A QR code worth putting on the counter</h1><p class="hint" style="font-size:17px;margin-top:12px">Type your details, pick a design, print it. Every code is test-scanned here first, and nothing you type leaves this page.</p></div>
+    <section><h2>What should it do?</h2><div class="seg" id="modeSeg" role="group" aria-label="What the code does"><button type="button" data-v="upi" class="on">Take UPI payments</button><button type="button" data-v="link">Open a link</button><button type="button" data-v="text">Show text</button></div>
+      <div class="field" style="margin-top:14px"><label for="payee">Name on the card</label><input type="text" id="payee" placeholder="Your name or shop" maxlength="40"></div>
+      <div id="upiFields" class="field"><label for="vpa">UPI ID</label><input type="text" id="vpa" placeholder="yourname@okhdfcbank" inputmode="email" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="hint" id="vpaHint">Money goes to this ID, so check it twice before you print.</div>
+        <div class="row2"><div><label for="amount">Amount <i>if fixed</i></label><input type="number" id="amount" min="1" step="0.01" placeholder="Any amount"></div><div><label for="note">For <i>optional</i></label><input type="text" id="note" maxlength="40" placeholder="Chai"></div></div></div>
+      <div id="linkFields" class="field" style="display:none"><label for="linkIn">Link</label><input type="text" id="linkIn" placeholder="your-site.com" inputmode="url" autocapitalize="off" spellcheck="false"></div>
+      <div id="textFields" class="field" style="display:none"><label for="textIn">Text</label><textarea id="textIn" placeholder="A Wi-Fi note, a phone number, a message"></textarea><div class="hint" id="textHint">Shorter text scans faster.</div></div></section>
+    <section><h2>Pick a design</h2><div class="themes" id="themes" role="group" aria-label="Designs"></div></section>
+    <section><h2>Size</h2><div class="seg" id="layoutSeg" role="group" aria-label="Size"><button type="button" data-v="card" class="on">Card</button><button type="button" data-v="a4">A4 poster</button><button type="button" data-v="story">Phone story</button><button type="button" data-v="plain">Code only</button></div></section>
+    <section class="actions"><div class="scan-pill" id="scanPill" role="status" aria-live="polite"><span class="led"></span><span id="scanMsg">Checking that it scans</span></div>
+      <button class="btn btn-primary" id="dl" type="button">Download to print</button><div class="two"><button class="btn btn-ghost" id="dlSheet" type="button">4 on one A4</button><button class="btn btn-ghost" id="dlSvg" type="button">Code as SVG</button></div><div class="copied" id="copiedMsg" role="status"></div></section>
+    <details><summary>Change the details</summary><div class="in">
+      <div class="field"><label for="eyebrowIn">Line under the name</label><input type="text" id="eyebrowIn" maxlength="36" placeholder="Scan to pay"></div>
+      <div class="field" style="margin:0"><label for="footerIn">Bottom line</label><input type="text" id="footerIn" maxlength="64" placeholder="Works with every UPI app"><div class="hint">Any language works, such as স্ক্যান করে পেমেন্ট করুন.</div></div>
+      <div><span class="lb">Lettering</span><div class="seg" id="fontSeg" role="group" aria-label="Lettering"><button type="button" data-v="auto" class="on">Match the design</button><button type="button" data-v="plain">Plain</button><button type="button" data-v="serif">Serif</button><button type="button" data-v="script">Handwritten</button></div></div>
+      <div><span class="lb">Shape of the dots</span><div class="seg" id="dotSeg" role="group" aria-label="Shape of the dots"><button type="button" data-v="rounded" class="on">Rounded</button><button type="button" data-v="dots">Dots</button><button type="button" data-v="leaf">Leaf</button><button type="button" data-v="diamond">Diamond</button><button type="button" data-v="square">Square</button></div></div>
+      <div><span class="lb">Corners</span><div class="seg" id="eyeSeg" role="group" aria-label="Corners"><button type="button" data-v="rounded" class="on">Rounded</button><button type="button" data-v="circle">Circle</button><button type="button" data-v="square">Square</button></div><div class="check-row"><input type="checkbox" id="eyeCustomChk"><label for="eyeCustomChk">Give corners their own colour</label><input type="color" id="eyeColorIn" class="eye-color" value="#1B1D22" style="display:none" aria-label="Corner colour"></div></div>
+      <div><span class="lb">Colours</span><div class="colors" style="margin:0"><div><label for="c1">Code</label><input type="color" id="c1" value="#7A2415"></div><div><label for="c2">Blends to</label><input type="color" id="c2" value="#A33A1E"></div><div><label for="cbg">Card</label><input type="color" id="cbg" value="#8E2F1C"></div></div><div class="hint">Pale code colours are darkened a little so phones can read them.</div></div>
+      <div><span class="lb">Blend</span><div class="seg" id="gradSeg" role="group" aria-label="Blend"><button type="button" data-v="diag" class="on">Diagonal</button><button type="button" data-v="horiz">Across</button><button type="button" data-v="vert">Down</button><button type="button" data-v="radial">From the middle</button></div></div>
+      <div><span class="lb">In the middle</span><div class="seg" id="badgeSeg" role="group" aria-label="In the middle"><button type="button" data-v="none" class="on">Nothing</button><button type="button" data-v="emoji">Emoji</button><button type="button" data-v="initials">Letters</button><button type="button" data-v="logo">Logo</button></div><div class="badge-row" id="emojiRow" style="display:none;margin-top:10px"><input type="text" id="emojiIn" value="☕" maxlength="4" aria-label="Emoji"></div><div class="badge-row" id="initialsRow" style="display:none;margin-top:10px"><input type="text" id="initialsIn" value="S" maxlength="2" aria-label="Letters"></div><div id="logoRow" style="display:none;margin-top:10px"><label for="logoIn">Choose a picture</label><input type="file" id="logoIn" accept="image/*"></div></div>
+      <div><button class="lnk" id="copyLink" type="button">Copy UPI link</button> &nbsp; <button class="lnk" id="forget" type="button" hidden>Forget my saved design</button></div>
+    </div></details>
   </aside>
-
-  <main class="stage">
-    <canvas id="preview" width="1080" height="1500" aria-label="QR card preview"></canvas>
-  </main>
 </div>
-
+<script src="vendor/qrcode.js"></script><script src="vendor/jsQR.js"></script><script src="art.js"></script>
 <script>
 (function(){
   'use strict';
 
+  const ART0 = window.QRART[0];
   const S = {
-    mode:'upi',
+    design:'kolam', mode:'upi',
     vpa:'', amount:'', note:'',
     link:'', text:'',
     payee:'',
     layout:'card',
     dot:'rounded', eye:'rounded', gradDir:'diag',
     eyeCustom:false, eyeColor:'#1B1D22',
-    c1:'#0E5A4A', c2:'#103B5C', cbg:'#F6EFE4',
-    texture:'none',
-    badge:'emoji', emoji:'🌸', initials:'S', logoImg:null,
-    titleFont:'grotesque',
+    c1:ART0.c1, c2:ART0.c2, cbg:ART0.cbg,
+    badge:'none', emoji:'☕', initials:'S', logoImg:null,
+    titleFont:'auto',
     eyebrowText:'', footerText:''
   };
 
-  const THEMES = [
-    {name:'Fern',     c1:'#0E5A4A', c2:'#103B5C', cbg:'#F6EFE4', ink:'#10241F'},
-    {name:'Marigold', c1:'#B3541E', c2:'#8A2D3B', cbg:'#FFF3DC', ink:'#3A2415'},
-    {name:'Rani',     c1:'#C2185B', c2:'#5E2B8A', cbg:'#FDEDF3', ink:'#3B1027'},
-    {name:'Midnight', c1:'#E8C468', c2:'#D98C4A', cbg:'#171A2B', ink:'#F4EFE2'},
-    {name:'Ink',      c1:'#1B1D22', c2:'#1B1D22', cbg:'#FFFFFF', ink:'#1B1D22'}
-  ];
+  const ART = window.QRART, art = ()=> ART.find(a=>a.id===S.design) || ART[0], THEMES = ART;
+  if (window.qrcode && qrcode.stringToBytesFuncs) qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];   // names and notes in any language
   let themeInk = THEMES[0].ink;
 
   function payload(){
@@ -334,7 +87,7 @@
       if (S.payee.trim()) p.set('pn', S.payee.trim());
       if (S.amount && Number(S.amount) > 0){ p.set('am', Number(S.amount).toFixed(2)); p.set('cu','INR'); }
       if (S.note.trim()) p.set('tn', S.note.trim());
-      return 'upi://pay?' + p.toString();
+      return 'upi://pay?' + p.toString().replace(/\+/g,'%20').replace('%40','@');   // some UPI apps show a plus sign where a space should be
     }
     if (S.mode === 'link'){
       let u = S.link.trim();
@@ -348,13 +101,12 @@
   const copyLabel = ()=>({upi:'Copy UPI link', link:'Copy link', text:'Copy text'}[S.mode]);
 
   function eyebrow(){
-    if (S.eyebrowText.trim()) return S.eyebrowText.trim().toUpperCase();
-    return {upi:'S C A N   T O   P A Y', link:'S C A N   T O   O P E N', text:'S C A N   M E'}[S.mode];
+    return S.eyebrowText.trim() || {upi:'Scan to pay', link:'Scan to open', text:'Scan me'}[S.mode];
   }
   function footerLine(){
     if (S.footerText.trim()) return S.footerText.trim();
     return S.mode === 'upi'
-      ? 'Works with any UPI app · GPay · PhonePe · Paytm · BHIM'
+      ? 'Works with every UPI app'
       : 'Point any camera or QR scanner at the code';
   }
   function monoLine(){
@@ -366,23 +118,23 @@
     const t = payload();
     return t.length > 30 ? t.slice(0,30) + '…' : t;
   }
-  function titleFontStr(sizePx){
-    if (S.titleFont === 'serif')  return `400 ${sizePx}px 'DM Serif Display', Georgia, serif`;
-    if (S.titleFont === 'script') return `700 ${Math.round(sizePx*1.12)}px 'Caveat', cursive`;
-    return `800 ${sizePx}px 'Bricolage Grotesque', sans-serif`;
+  function titleFontStr(px){
+    const f = S.titleFont === 'auto' ? art().font : {plain:'Bricolage', serif:'Fraunces', script:'Kalam'}[S.titleFont] || art().font;
+    const k = {Rammetto:.76, Limelight:.9, Kalam:1.05, Yatra:1, Fraunces:.98, Bricolage:1}[f] || 1;
+    return `${f === 'Bricolage' ? 800 : f === 'Fraunces' ? 700 : f === 'Kalam' ? 700 : 400} ${Math.round(px*k)}px ${f}, 'Noto Sans', 'Nirmala UI', sans-serif`;
   }
 
   let matrixCache = {key:null, m:null};
   function makeMatrix(){
-    const key = payload();
-    if (matrixCache.key === key) return matrixCache.m;
-    const qr = qrcode(0, 'H');
+    const key = payload(), badged = S.badge !== 'none' && !(S.badge==='logo' && !S.logoImg), lv = badged ? 'H' : 'M', ck = lv + key;   // spare detail is only needed when something covers the middle
+    if (matrixCache.key === ck) return matrixCache.m;
+    const qr = qrcode(0, lv);
     qr.addData(key);
-    qr.make();
+    qr.make();   // throws if the text is too long to fit
     const n = qr.getModuleCount();
     const m = [];
     for (let r=0;r<n;r++){ m.push([]); for (let c=0;c<n;c++) m[r].push(qr.isDark(r,c)); }
-    matrixCache = {key, m};
+    matrixCache = {key:ck, m};
     return m;
   }
   const inFinder = (r,c,n)=> (r<7&&c<7) || (r<7&&c>=n-7) || (r>=n-7&&c<7);
@@ -402,7 +154,7 @@
     const shift = Math.max(0, (H - 1500*u)/2);
     const panel = 820*u;
     const px = (W - panel)/2;
-    const py = 380*u + shift;
+    const py = 372*u + shift;
     return {W, H, u, shift, panel, px, py};
   }
   function qrRegion(){
@@ -532,104 +284,20 @@
     }
   }
 
-  function cardPath(ctx, w, h, scallopR, cornerR){
-    const count = Math.round(w / (scallopR*2.6));
-    const step = w / count;
-    ctx.beginPath();
-    ctx.moveTo(0, h - cornerR);
-    ctx.lineTo(0, scallopR);
-    for (let i=0;i<count;i++){
-      ctx.arc(i*step + step/2, scallopR, step/2*0.78, Math.PI, 0, false);
-      if (i < count-1) ctx.lineTo((i+1)*step, scallopR);
-    }
-    ctx.lineTo(w, scallopR);
-    ctx.lineTo(w, h - cornerR);
-    ctx.arcTo(w, h, w - cornerR, h, cornerR);
-    ctx.lineTo(cornerR, h);
-    ctx.arcTo(0, h, 0, h - cornerR, cornerR);
-    ctx.closePath();
-  }
-
-  function drawTexture(ctx, W, H, u, ink){
-    if (S.texture === 'none') return;
-    ctx.save();
-    cardPath(ctx, W, H, 26*u, 56*u);
-    ctx.clip();
-    ctx.globalAlpha = 0.055;
-    if (S.texture === 'dots'){
-      ctx.fillStyle = ink;
-      const step = 46*u, r = 3.4*u;
-      for (let y=step/2; y<H; y+=step){
-        for (let x=((y/step)%2 ? step/2 : 0)+step/2; x<W; x+=step){
-          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
-        }
-      }
-    } else if (S.texture === 'lines'){
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 9*u;
-      const step = 64*u;
-      for (let x=-H; x<W; x+=step){
-        ctx.beginPath();
-        ctx.moveTo(x, 0); ctx.lineTo(x+H, H);
-        ctx.stroke();
-      }
-    }
-    ctx.restore();
-  }
-
   function compose(ctx){
     const g = geo();
-
-    if (g.plain){
-      ctx.fillStyle = S.cbg;
-      rr(ctx, 0, 0, g.W, g.H, 64); ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      rr(ctx, 90, 90, 900, 900, 48); ctx.fill();
-      drawQR(ctx, 130, 130, 820);
-      return;
-    }
-
-    const {W,H,u,shift,panel,px,py} = g;
-    cardPath(ctx, W, H, 26*u, 56*u);
-    ctx.fillStyle = S.cbg; ctx.fill();
-    drawTexture(ctx, W, H, u, themeInk);
-
-    const ink = themeInk;
-    const hgrad = ctx.createLinearGradient(0,0,W,0);
-    hgrad.addColorStop(0,S.c1); hgrad.addColorStop(1,S.c2);
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = ink;
-    ctx.font = `600 ${30*u}px 'Spline Sans Mono', monospace`;
-    ctx.globalAlpha = 0.55;
-    ctx.fillText(eyebrow(), W/2, 150*u + shift, W-120*u);
-    ctx.globalAlpha = 1;
-
-    ctx.font = titleFontStr(86*u);
-    ctx.fillText(S.payee.trim() || 'Your name', W/2, 252*u + shift, W-160*u);
-
-    if (S.mode === 'upi' && S.amount && Number(S.amount) > 0){
-      ctx.font = `600 ${46*u}px 'Instrument Sans', sans-serif`;
-      ctx.fillStyle = hgrad;
-      ctx.fillText('₹ ' + Number(S.amount).toLocaleString('en-IN',{minimumFractionDigits:2}), W/2, 326*u + shift);
-    }
-
-    ctx.fillStyle = '#FFFFFF';
-    rr(ctx, px, py, panel, panel, 44*u); ctx.fill();
-    ctx.lineWidth = 3*u; ctx.strokeStyle = 'rgba(0,0,0,0.07)';
-    rr(ctx, px, py, panel, panel, 44*u); ctx.stroke();
-    drawQR(ctx, px+44*u, py+44*u, panel-88*u);
-
-    ctx.fillStyle = ink;
-    ctx.font = `500 ${40*u}px 'Spline Sans Mono', monospace`;
-    ctx.fillText(monoLine(), W/2, py + panel + 96*u, W-160*u);
-
-    ctx.globalAlpha = 0.25;
-    ctx.fillRect(W/2-220*u, py+panel+136*u, 440*u, 2*u);
-    ctx.globalAlpha = 0.55;
-    ctx.font = `500 ${30*u}px 'Instrument Sans', sans-serif`;
-    ctx.fillText(footerLine(), W/2, py + panel + 196*u, W-140*u);
-    ctx.globalAlpha = 1;
+    if (g.plain){ ctx.fillStyle = S.cbg; rr(ctx, 0, 0, g.W, g.H, 64); ctx.fill(); ctx.fillStyle = '#FFFFFF'; rr(ctx, 90, 90, 900, 900, 48); ctx.fill(); drawQR(ctx, 130, 130, 820); return; }
+    const {W,H,u,shift,panel,px,py} = g, A = art();
+    ctx.save(); A.paint(ctx, W, H, u, {c1:S.c1, c2:S.c2, cbg:S.cbg, acc:A.acc, shift}); ctx.restore();
+    const ink = themeInk, amt = S.mode === 'upi' && Number(S.amount) > 0, name = S.payee.trim() || 'Your shop', max = W - 300*u;
+    ctx.textAlign = 'center'; ctx.fillStyle = ink; ctx.textBaseline = 'alphabetic';
+    let z = 104*u; do { ctx.font = titleFontStr(z); z -= 3*u; } while (ctx.measureText(name).width > max && z > 44*u);
+    const ny = (amt ? 236 : 262)*u + shift; if (A.sh){ ctx.lineWidth = 14*u; ctx.lineJoin = 'round'; ctx.strokeStyle = A.sh; ctx.strokeText(name, W/2, ny, max); } ctx.fillText(name, W/2, ny, max);
+    ctx.font = `600 ${(amt ? 46 : 40)*u}px Figtree, 'Noto Sans', sans-serif`;
+    ctx.fillText(amt ? '₹ ' + Number(S.amount).toLocaleString('en-IN', {minimumFractionDigits: Number(S.amount) % 1 ? 2 : 0}) + (S.note.trim() ? ' for ' + S.note.trim() : '') : eyebrow(), W/2, 332*u + shift, max);
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, px, py, panel, panel, 26*u); ctx.fill(); drawQR(ctx, px+44*u, py+44*u, panel-88*u);
+    ctx.fillStyle = ink; let k = 44*u; do { ctx.font = `700 ${k}px Figtree, 'Noto Sans', sans-serif`; k -= 1.5*u; } while (ctx.measureText(monoLine()).width > W-280*u && k > 22*u); ctx.fillText(monoLine(), W/2, py + panel + 76*u, W-280*u);
+    ctx.font = `500 ${32*u}px Figtree, 'Noto Sans', sans-serif`; ctx.fillText(footerLine(), W/2, py + panel + 126*u, W-300*u);
   }
 
   const canvas = document.getElementById('preview');
@@ -643,8 +311,8 @@
     canvas.style.aspectRatio = `${W}/${H}`;
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,W,H);
-    compose(ctx);
-    queueScanCheck();
+    try { compose(ctx); } catch(err){ clearTimeout(scanTimer); pill.className = 'scan-pill bad'; scanMsg.innerHTML = 'Too much text for one QR code<small>Make it shorter, or put it on a page and use a link</small>'; tooLong = true; return; }
+    tooLong = false; queueScanCheck(); document.getElementById('stand').className = S.layout;
     if (started) keep();
   }
 
@@ -655,22 +323,22 @@
     let o; try{ o = JSON.parse(localStorage.getItem(KEY)); }catch(_){}
     if (!o || typeof o !== 'object') return;
     for (const k in S) if (k !== 'logoImg' && typeof o[k] === typeof S[k]) S[k] = o[k];
-    if (S.badge === 'logo') S.badge = 'none';
+    if (S.badge === 'logo') S.badge = 'none'; if (!ART.some(a=>a.id===S.design)) S.design = 'kolam'; if (!['auto','plain','serif','script'].includes(S.titleFont)) S.titleFont = 'auto'; if (!o.design){ const a = ART0; S.c1 = a.c1; S.c2 = a.c2; S.cbg = a.cbg; }
     const ink = o.ink;
-    [['modeSeg','mode'],['dotSeg','dot'],['eyeSeg','eye'],['gradSeg','gradDir'],['layoutSeg','layout'],['texSeg','texture'],['fontSeg','titleFont'],['badgeSeg','badge']].forEach(([id,k])=>{ const b = document.querySelector('#'+id+' button[data-v="'+CSS.escape(S[k])+'"]'); if (b) b.click(); });
+    [['modeSeg','mode'],['dotSeg','dot'],['eyeSeg','eye'],['gradSeg','gradDir'],['layoutSeg','layout'],['fontSeg','titleFont'],['badgeSeg','badge']].forEach(([id,k])=>{ const b = document.querySelector('#'+id+' button[data-v="'+CSS.escape(S[k])+'"]'); if (b) b.click(); });
     Object.entries({vpa:'vpa',payee:'payee',amount:'amount',note:'note',linkIn:'link',textIn:'text',emojiIn:'emoji',initialsIn:'initials',eyebrowIn:'eyebrowText',footerIn:'footerText',c1:'c1',c2:'c2',cbg:'cbg',eyeColorIn:'eyeColor'}).forEach(([id,k])=>{ document.getElementById(id).value = S[k]; });
     document.getElementById('eyeCustomChk').checked = S.eyeCustom; document.getElementById('eyeColorIn').style.display = S.eyeCustom ? 'block' : 'none';
-    const i = THEMES.findIndex(t=>t.c1===S.c1 && t.c2===S.c2 && t.cbg===S.cbg);
+    const i = THEMES.findIndex(t=>t.id===S.design);
     themesEl.querySelectorAll('.theme-chip').forEach((x,j)=>x.classList.toggle('on', i===j));
-    if (/^#[0-9a-f]{6}$/i.test(ink)) themeInk = ink;
+    if (o.design && /^#[0-9a-f]{6}$/i.test(ink)) themeInk = ink;
     document.getElementById('forget').hidden = false;
   }
 
-  let scanTimer;
+  let scanTimer, tooLong = false;
   function queueScanCheck(){
     clearTimeout(scanTimer);
     pill.classList.remove('ok','bad');
-    scanMsg.textContent = 'Running scan check…';
+    scanMsg.textContent = 'Checking that it scans';
     scanTimer = setTimeout(runScanCheck, 220);
   }
 
@@ -697,13 +365,13 @@
       const expected = payload();
       if (res && res.data === expected){
         pill.classList.add('ok'); pill.classList.remove('bad');
-        scanMsg.innerHTML = `Scan check passed<small>Decodes exactly to your ${S.mode === 'upi' ? 'UPI link' : S.mode === 'link' ? 'URL' : 'text'}</small>`;
+        scanMsg.innerHTML = `It scans<small>Decodes exactly to your ${S.mode === 'upi' ? 'UPI link' : S.mode === 'link' ? 'URL' : 'text'}</small>`;
       } else if (res){
         pill.classList.add('bad'); pill.classList.remove('ok');
         scanMsg.innerHTML = `Decoded, but content mismatch<small>Re-check your input fields</small>`;
       } else {
         pill.classList.add('bad'); pill.classList.remove('ok');
-        scanMsg.innerHTML = `Failed scan check<small>Try squarer modules, darker colors, or remove the badge</small>`;
+        scanMsg.innerHTML = `It does not scan<small>Try squarer modules, darker colors, or remove the badge</small>`;
       }
     }catch(err){
       pill.classList.remove('ok','bad');
@@ -884,7 +552,6 @@
   seg('eyeSeg','eye');
   seg('gradSeg','gradDir');
   seg('layoutSeg','layout');
-  seg('texSeg','texture');
   seg('fontSeg','titleFont');
   seg('badgeSeg','badge', ()=>{
     document.getElementById('emojiRow').style.display    = S.badge==='emoji'   ? 'flex':'none';
@@ -901,30 +568,18 @@
   document.getElementById('logoIn').addEventListener('change', e=>{
     const f = e.target.files[0]; if(!f) return;
     const img = new Image();
-    img.onload = ()=>{ S.logoImg = img; render(); };
+    img.onload = ()=>{ S.logoImg = img; render(); }; img.onerror = ()=>{ document.getElementById('copiedMsg').textContent = 'That file is not a picture'; };
     img.src = URL.createObjectURL(f);
   });
 
   const themesEl = document.getElementById('themes');
   THEMES.forEach((t,i)=>{
-    const b = document.createElement('button');
-    b.className = 'theme-chip' + (i===0?' on':'');
-    b.title = t.name;
-    b.setAttribute('aria-label','Theme: '+t.name);
-    b.innerHTML = `<span class="half" style="background:${t.cbg}"></span><span class="dot" style="background:linear-gradient(135deg,${t.c1},${t.c2})"></span>`;
-    b.addEventListener('click', ()=>{
-      themesEl.querySelectorAll('.theme-chip').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      S.c1=t.c1; S.c2=t.c2; S.cbg=t.cbg; themeInk=t.ink;
-      document.getElementById('c1').value=t.c1;
-      document.getElementById('c2').value=t.c2;
-      document.getElementById('cbg').value=t.cbg;
-      render();
-    });
+    const b = document.createElement('button'), c = document.createElement('canvas'), k = .13; b.className = 'theme-chip' + (i===0?' on':''); b.type = 'button'; c.width = 1080*k*2; c.height = 1500*k*2; const g = c.getContext('2d'); g.scale(k*2,k*2); t.paint(g,1080,1500,1,{...t,shift:0}); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(230,470,620,620,30); g.fill(); g.fillStyle = t.ink; g.fillRect(300,250,480,70);
+    b.append(c, Object.assign(document.createElement('span'),{textContent:t.name})); g.fillStyle = t.c1; for (const [x,y] of [[290,530],[620,530],[290,860]]){ g.fillRect(x,y,170,170); g.clearRect(x+34,y+34,102,102); g.fillStyle = '#fff'; g.fillRect(x+34,y+34,102,102); g.fillStyle = t.c1; g.fillRect(x+58,y+58,54,54); } g.fillRect(620,860,60,60); g.fillRect(720,920,70,60); g.fillRect(640,970,60,60);
+    b.addEventListener('click', ()=>{ themesEl.querySelectorAll('.theme-chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); S.design = t.id; S.c1 = t.c1; S.c2 = t.c2; S.cbg = t.cbg; themeInk = t.ink; ['c1','c2','cbg'].forEach(q=>document.getElementById(q).value = t[q]); render(); });
     themesEl.appendChild(b);
   });
   function clearThemeSelection(){
-    themesEl.querySelectorAll('.theme-chip').forEach(x=>x.classList.remove('on'));
     const c = S.cbg.replace('#','');
     const lum = (parseInt(c.substr(0,2),16)*0.299 + parseInt(c.substr(2,2),16)*0.587 + parseInt(c.substr(4,2),16)*0.114);
     themeInk = lum > 140 ? '#1B1D22' : '#F4EFE2';
@@ -932,6 +587,8 @@
 
   /* A UPI code with nobody's ID in it must never leave this page. */
   function ready(){
+    if (tooLong){ document.getElementById('copiedMsg').textContent = 'That is too much text for one code'; return false; }
+    if (S.mode === 'link' && !S.link.trim()){ document.getElementById('copiedMsg').textContent = 'Add your link first'; document.getElementById('linkIn').focus(); return false; }
     if (S.mode !== 'upi' || /^[\w.\-]{2,}@[a-zA-Z][\w]{1,}$/.test(S.vpa.trim())) return true;
     const f = document.getElementById('vpa'), m = document.getElementById('copiedMsg'); f.scrollIntoView({block:'center', behavior:'smooth'}); f.focus({preventScroll:true});
     m.textContent = 'Add your UPI ID first'; setTimeout(()=>m.textContent='', 3500); return false;
@@ -985,11 +642,10 @@
   });
 
   if (document.fonts && document.fonts.ready){
-    document.fonts.ready.then(render);
+    Promise.all(['Yatra','Limelight','Rammetto','Kalam'].map(f=>document.fonts.load('40px '+f)).concat(['700 40px Fraunces','800 40px Bricolage','600 40px Figtree'].map(f=>document.fonts.load(f)))).then(render, render);
   }
+  document.getElementById('shop').innerHTML = window.COUNTER;
   restore(); render();
   ['input','click','change'].forEach(e=>document.querySelector('aside').addEventListener(e, ()=>{ started = true; setTimeout(keep, 160); }));
 })();
-</script>
-</body>
-</html>
+</script></body></html>
