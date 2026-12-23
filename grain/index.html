@@ -1161,7 +1161,7 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
 }));
 function show(id) { ["land", "quiz", "inter", "rep"].forEach(k => $(k).hidden = k !== id); scrollTo(0, 0); }
 
-$('start').addEventListener('click', () => { uname = $('nm').value.trim(); answers = new Array(ITEMS.length).fill(0); times = []; idx = 0; save(); startQuiz(); });
+let sure = false; $('start').addEventListener('click', () => { const had = saved && Array.isArray(saved.answers) ? saved.answers.filter(Boolean).length : 0; if (had > 4 && !sure) { sure = true; $('start').textContent = had >= ITEMS.length ? 'Start over? This replaces your report' : 'Start over? You lose ' + had + ' answers'; return; } uname = $('nm').value.trim(); answers = new Array(ITEMS.length).fill(0); times = []; idx = 0; save(); startQuiz(); });
 $('resume').addEventListener('click', () => {
   answers = saved.answers; times = saved.times || []; lang = saved.lang || lang; uname = $('nm').value.trim() || saved.uname || "";
   if (answers.every(a => a)) { buildReport(); return; }
@@ -1273,10 +1273,10 @@ function answer(v, btn) {
     renderCard(false);
   }, reduced ? 120 : 380);
 }
-function goBack() { if (idx > 0) { idx--; save(); renderCard(false); } }
+function goBack() { if (!lock && idx > 0) { idx--; save(); renderCard(false); } }
 document.addEventListener('keydown', e => {
   if ($('quiz').hidden) return;
-  if (e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.key >= '1' && e.key <= '5') { e.preventDefault(); answer(Number(e.key)); }
   if (e.key === 'ArrowLeft') goBack();
 });
@@ -1827,7 +1827,7 @@ function dockWatch() {
     last = y;
   }, { passive: true });
 }
-$('retake').addEventListener('click', () => { answers = new Array(ITEMS.length).fill(0); times = []; idx = 0; save(); startQuiz(); });
+let again = false; $('retake').addEventListener('click', () => { if (!again) { again = true; const was = $('retake').innerHTML; $('retake').textContent = 'Sure? This replaces your report'; setTimeout(() => { again = false; $('retake').innerHTML = was; }, 5000); return; } again = false; answers = new Array(ITEMS.length).fill(0); times = []; idx = 0; save(); startQuiz(); });
 })();
 </script>
 </body>
