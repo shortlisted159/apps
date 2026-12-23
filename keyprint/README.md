@@ -11,4 +11,4 @@ Nobody types the way you do. Type a line and it gets cut into a vinyl record.
 - Lay a friend's record over yours
 - Save the sleeve
 
-It measures timing only, in your browser. `app.js` is everything.
+It measures timing only, in your browser. One file, `index.html`.
