@@ -103,6 +103,8 @@
   .tell { margin-top: 16px; font-size: 16.5px; line-height: 1.55; color: var(--dim); font-style: italic; max-width: 40ch; }
   .tell b { font-weight: 400; font-style: normal; color: var(--gold); }
 
+  .alike { margin-top: 18px; padding: 16px 18px; border-radius: 18px; font-size: 17px; line-height: 1.5; max-width: 42ch; }
+  .alike b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.15; color: var(--gold); }
   .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .btn {
     border: 0; cursor: pointer; border-radius: 999px; padding: 13px 22px;
@@ -166,9 +168,11 @@
         <div class="stat"><strong id="sPause"></strong><span>longest pause</span></div>
       </div>
       <p class="tell" id="tell"></p>
+      <p class="alike glass" id="alike" hidden></p>
       <div class="actions">
         <button class="btn" type="button" id="play">Hear my rhythm</button>
         <button class="btn quiet" type="button" id="save">Save my keyprint</button>
+        <button class="btn quiet" type="button" id="dare">Compare with a friend</button>
         <button class="btn quiet" type="button" id="copy">Copy caption</button>
         <button class="btn quiet" type="button" id="again">Type again</button>
         <span class="toast" id="toast" role="status"></span>
@@ -266,6 +270,32 @@
     else if (cv > 0.7) { kind = 'Jazz player'; desc = 'Your rhythm swings. Quick runs, long pauses, never the same phrase twice. You think while you type.'; }
     else { kind = 'Wanderer'; desc = 'Unhurried and curious. You move through a sentence the way people walk through a city they like.'; }
     return { wpm, cv, steady, fixes, slow, fast, kind, desc, median, accuracy: Math.round(correctChars / TEXT.length * 100) };
+  }
+
+  // A print as one number per letter: how long the gap before it was, against your own middle gap. Speed drops out, rhythm stays.
+  const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function shape(median) {
+    const v = Array(TEXT.length).fill(null);
+    for (let i = 1; i < events.length; i++) { const a = events[i - 1], b = events[i]; if (!a.back && !b.back && v[b.pos] === null && b.pos === a.pos + 1) v[b.pos] = Math.max(-2.5, Math.min(2.5, Math.log(Math.max(b.iv, 8) / median))); }
+    return v;
+  }
+  const pack = v => v.map(x => x === null ? '.' : AB[Math.round((x + 2.5) / 5 * 63)]).join('');
+  const unpack = s => s && s.length === TEXT.length && /^[\w.-]+$/.test(s) ? [...s].map(c => c === '.' ? null : AB.indexOf(c) / 63 * 5 - 2.5) : null;
+  function alike(a, b) {
+    const p = a.map((x, i) => [x, b[i]]).filter(([x, y]) => x !== null && y !== null); if (p.length < 40) return null;
+    const m = k => p.reduce((t, q) => t + q[k], 0) / p.length, ma = m(0), mb = m(1); let c = 0, va = 0, vb = 0;
+    p.forEach(([x, y]) => { c += (x - ma) * (y - mb); va += (x - ma) ** 2; vb += (y - mb) ** 2; });
+    return va && vb ? Math.max(0, Math.round(c / Math.sqrt(va * vb) * 100)) : null;
+  }
+  let friend = unpack((location.hash.match(/^#v=(.+)$/) || [])[1] || ''), last = null, mine = null;
+  if (friend) { document.querySelector('#intro p').textContent = 'A friend sent you their rhythm. Type the same line and see how alike your hands are. Speed does not count, only where you rush and where you wait.'; }
+  function compare() {
+    mine = shape(info.median); const out = [], f = friend && alike(mine, friend), l = last && alike(mine, last);
+    if (f != null && friend) out.push(['You and your friend: ' + f + '% alike', f >= 60 ? 'Very close. You rush and wait in almost the same places.' : f >= 30 ? 'You share some habits and disagree about the rest.' : 'Two different hands. You would never be mistaken for each other.']);
+    if (l != null && last) out.push(['This try and your last one: ' + l + '% alike', 'Same person, same line. If it is a signature, this should be the high number.']);
+    const el = $('alike'); el.innerHTML = ''; el.hidden = !out.length;
+    out.forEach(([h, t], i) => { const b = document.createElement('b'); b.textContent = h; if (i) b.style.marginTop = '12px'; el.append(b, t); });
+    last = mine;
   }
 
   const nice = c => c === ' ' ? 'space' : c === ',' ? 'comma' : c === '.' ? 'full stop' : c;
@@ -387,6 +417,7 @@
         t.append(` in ${Math.round(info.fast.iv)} milliseconds.`);
       } else t.append('.');
     }
+    compare();
     document.getElementById('intro').style.display = 'none';
     pad.style.display = 'none';
     $('result').classList.add('show');
@@ -475,6 +506,12 @@
       try { document.execCommand('copy'); toast('Caption copied.'); } catch { toast('Copy is blocked in this view.'); }
       ta.remove();
     }
+  });
+
+  $('dare').addEventListener('click', async () => {
+    const url = location.origin + location.pathname + '#v=' + pack(mine), text = 'This is how I type. Type the same line and see how alike we are.';
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Keyprint', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied. It holds only your rhythm.'); } catch { toast('Copy is blocked in this view.'); }
   });
 
   async function makeCard() {

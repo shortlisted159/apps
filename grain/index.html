@@ -50,6 +50,10 @@
   .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sun); }
   .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--sun); }
   .btn.ghost { background: var(--sheet); color: var(--ink); box-shadow: 4px 4px 0 var(--rule); }
+  .sk { margin: 20px 0; display: grid; gap: 14px; }
+  .sk div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-family: var(--head); font-size: 15px; }
+  .sk span { font-weight: 700; } .sk small { font-size: 14px; } .sk i { grid-column: 1 / -1; grid-row: 2; height: 10px; border-radius: 9px; background: var(--rule); position: relative; }
+  .sk b { position: absolute; top: -4px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 2px solid var(--ink); }
   .btn:disabled { opacity: .5; cursor: default; }
 
   /* Landing */
@@ -1282,9 +1286,23 @@ function interlude(n) {
   $('plate').innerHTML = `<div style="display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:end"><div class="big">${n}<span style="font-size:.4em;color:var(--ink3)">/116</span></div><div style="border:2px solid var(--ink);border-radius:18px;overflow:hidden">${charFrame(tk)}</div></div>
     <h2>${hl}</h2><p>${early}</p>
     <div class="dyk"><b>${facts[0]}</b><span>${facts[1]}</span><small>Source: ${facts[2]}</small></div>
-    <div style="margin-top:24px"><button class="btn" id="goOn" type="button">Next: ${CHAPTERS[ch].split(': ')[1]}</button></div>`;
+    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><button class="btn" id="goOn" type="button">Next: ${CHAPTERS[ch].split(': ')[1]}</button><button class="btn ghost" id="peek" type="button">${ch === 1 ? 'See a first sketch' : 'See my sketch so far'}</button></div>`;
   show('inter'); $('goOn').focus();
   $('goOn').addEventListener('click', () => { show('quiz'); renderJars(); renderCard(true); });
+  $('peek').addEventListener('click', () => sketch(n));
+}
+/* A short result for people who stop early: the five big traits only, and it says how rough it is. */
+function sketch(n) {
+  const { domains } = scoreAll(), A = archetype(domains), key = A.key || 'BAL', per = Math.floor(n / 5);
+  $('plate').innerHTML = `<div style="border:2px solid var(--ink);border-radius:18px;overflow:hidden;max-width:300px">${charFrame(key)}</div>
+    <p style="margin-top:18px;color:var(--ink2)">First sketch, from ${n} of 116 answers</p>
+    <h2 style="margin-top:4px">${A.name}</h2><p>${A.text}</p>
+    <div class="sk">${ORDER.map(d => `<div><span>${D[d].name}</span><i><b style="left:${2 + domains[d] * .96}%;background:${COL[d]}"></b></i><small>${poleLabel(d, domains[d])}</small></div>`).join('')}</div>
+    <div class="dyk"><b>How sure is this?</b><span>An outline. It rests on about ${per} answers for each line, so your archetype can still change. The full guide needs all 116: 29 traits, your contradictions, and how you are in love and at work.</span></div>
+    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><button class="btn" id="goOn" type="button">Keep going, ${116 - n} left</button><button class="btn ghost" id="stopHere" type="button">Stop for today</button></div>`;
+  show('inter');
+  $('goOn').addEventListener('click', () => { show('quiz'); renderJars(); renderCard(true); });
+  $('stopHere').addEventListener('click', () => { save(); location.hash = ''; location.reload(); });
 }
 function finale() {
   $('plate').innerHTML = `<div class="big">116<span style="font-size:.4em;color:var(--ink3)">/116</span></div><h2>All done. Drawing your guide.</h2><p>Scoring 29 traits, finding your contradictions and matching your archetype.</p><div style="display:flex;gap:8px;margin-top:20px">${ORDER.map((d, i) => `<span style="display:inline-block;animation:cardIn .4s ${i * 0.12}s both">${emblem(d, 48)}</span>`).join('')}</div>`;

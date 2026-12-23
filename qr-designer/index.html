@@ -188,6 +188,7 @@
         <div class="field"><label for="c2">Pattern B</label><input type="color" id="c2" value="#103B5C"></div>
         <div class="field"><label for="cbg">Card</label><input type="color" id="cbg" value="#F6EFE4"></div>
       </div>
+      <div class="hint" style="margin-top:8px">Light pattern colours are darkened inside the code, so phones can read it.</div>
       <div class="field">
         <label>Card texture</label>
         <div class="seg" id="texSeg" role="group" aria-label="Card texture">
@@ -285,8 +286,10 @@
         <span id="scanMsg">Running scan check…</span>
       </div>
       <button class="btn btn-primary" id="dl">Download PNG (3× print)</button>
+      <button class="btn btn-ghost" id="dlSheet">Download 4 cards on one A4 sheet</button>
       <button class="btn btn-ghost" id="dlSvg">Download SVG (vector QR)</button>
       <button class="btn btn-ghost" id="copyLink">Copy UPI link</button>
+      <button class="btn btn-ghost" id="forget" hidden>Forget my saved design</button>
       <div class="copied" id="copiedMsg"></div>
     </div>
   </aside>
@@ -428,17 +431,24 @@
     ctx.lineTo(x, y+h);
     ctx.closePath();
   }
+  /* A code has to be dark on white or phones cannot read it. A light colour keeps its hue and gets darker, in the code only. */
+  function deep(hex){
+    let c = [1,3,5].map(i=>parseInt(hex.substr(i,2),16));
+    const lum = v => { const f = v.map(x=>{ x/=255; return x<=.03928 ? x/12.92 : Math.pow((x+.055)/1.055, 2.4); }); return .2126*f[0]+.7152*f[1]+.0722*f[2]; };
+    for (let i=0; i<40 && 1.05/(lum(c)+.05) < 4.8; i++) c = c.map(x=>Math.round(x*.94));
+    return '#' + c.map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
   function makeGrad(ctx, x, y, size){
     if (S.gradDir === 'radial'){
       const g = ctx.createRadialGradient(x+size/2, y+size/2, size*0.08, x+size/2, y+size/2, size*0.72);
-      g.addColorStop(0, S.c1); g.addColorStop(1, S.c2);
+      g.addColorStop(0, deep(S.c1)); g.addColorStop(1, deep(S.c2));
       return g;
     }
     let x2 = x+size, y2 = y+size;
     if (S.gradDir === 'horiz') y2 = y;
     if (S.gradDir === 'vert')  x2 = x;
     const g = ctx.createLinearGradient(x, y, x2, y2);
-    g.addColorStop(0, S.c1); g.addColorStop(1, S.c2);
+    g.addColorStop(0, deep(S.c1)); g.addColorStop(1, deep(S.c2));
     return g;
   }
 
@@ -479,7 +489,7 @@
       }
     }
 
-    const eyeFill = S.eyeCustom ? S.eyeColor : grad;
+    const eyeFill = S.eyeCustom ? deep(S.eyeColor) : grad;
     for (const [ec, er] of [[0,0],[n-7,0],[0,n-7]]){
       const ex = ox + ec*cell, ey = oy + er*cell;
       const outer = 7*cell, inner = 3*cell;
@@ -635,6 +645,25 @@
     ctx.clearRect(0,0,W,H);
     compose(ctx);
     queueScanCheck();
+    if (started) keep();
+  }
+
+  /* Your design stays on this device, so the next card starts where this one ended. A logo picture is not kept. */
+  const KEY = 'qr-designer-v1'; let started = false;
+  function keep(){ try{ const o = Object.assign({}, S, {logoImg:null, ink:themeInk}); localStorage.setItem(KEY, JSON.stringify(o)); document.getElementById('forget').hidden = false; }catch(_){} }
+  function restore(){
+    let o; try{ o = JSON.parse(localStorage.getItem(KEY)); }catch(_){}
+    if (!o || typeof o !== 'object') return;
+    for (const k in S) if (k !== 'logoImg' && typeof o[k] === typeof S[k]) S[k] = o[k];
+    if (S.badge === 'logo') S.badge = 'none';
+    const ink = o.ink;
+    [['modeSeg','mode'],['dotSeg','dot'],['eyeSeg','eye'],['gradSeg','gradDir'],['layoutSeg','layout'],['texSeg','texture'],['fontSeg','titleFont'],['badgeSeg','badge']].forEach(([id,k])=>{ const b = document.querySelector('#'+id+' button[data-v="'+CSS.escape(S[k])+'"]'); if (b) b.click(); });
+    Object.entries({vpa:'vpa',payee:'payee',amount:'amount',note:'note',linkIn:'link',textIn:'text',emojiIn:'emoji',initialsIn:'initials',eyebrowIn:'eyebrowText',footerIn:'footerText',c1:'c1',c2:'c2',cbg:'cbg',eyeColorIn:'eyeColor'}).forEach(([id,k])=>{ document.getElementById(id).value = S[k]; });
+    document.getElementById('eyeCustomChk').checked = S.eyeCustom; document.getElementById('eyeColorIn').style.display = S.eyeCustom ? 'block' : 'none';
+    const i = THEMES.findIndex(t=>t.c1===S.c1 && t.c2===S.c2 && t.cbg===S.cbg);
+    themesEl.querySelectorAll('.theme-chip').forEach((x,j)=>x.classList.toggle('on', i===j));
+    if (/^#[0-9a-f]{6}$/i.test(ink)) themeInk = ink;
+    document.getElementById('forget').hidden = false;
   }
 
   let scanTimer;
@@ -701,12 +730,12 @@
 
   function svgGradDef(){
     if (S.gradDir === 'radial'){
-      return `<radialGradient id="g" cx="0.5" cy="0.5" r="0.72"><stop offset="0" stop-color="${S.c1}"/><stop offset="1" stop-color="${S.c2}"/></radialGradient>`;
+      return `<radialGradient id="g" cx="0.5" cy="0.5" r="0.72"><stop offset="0" stop-color="${deep(S.c1)}"/><stop offset="1" stop-color="${deep(S.c2)}"/></radialGradient>`;
     }
     let x2=1, y2=1;
     if (S.gradDir === 'horiz') y2=0;
     if (S.gradDir === 'vert')  x2=0;
-    return `<linearGradient id="g" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${S.c1}"/><stop offset="1" stop-color="${S.c2}"/></linearGradient>`;
+    return `<linearGradient id="g" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${deep(S.c1)}"/><stop offset="1" stop-color="${deep(S.c2)}"/></linearGradient>`;
   }
 
   function buildSvg(){
@@ -741,7 +770,7 @@
       }
     }
 
-    const eyeFill = S.eyeCustom ? S.eyeColor : 'url(#g)';
+    const eyeFill = S.eyeCustom ? deep(S.eyeColor) : 'url(#g)';
     let eyes = '';
     for (const [ec, er] of [[0,0],[n-7,0],[0,n-7]]){
       const ex = ox + ec*cell, ey = oy + er*cell;
@@ -922,6 +951,20 @@
     },'image/png');
   });
 
+  document.getElementById('dlSheet').addEventListener('click', ()=>{
+    if (!ready()) return;
+    const was = S.layout; S.layout = 'card';
+    const off = document.createElement('canvas'); off.width = 2480; off.height = 3508;   // A4 at 300 dots an inch
+    const g = off.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,2480,3508);
+    const k = 1.06, w = 1080*k, h = 1500*k;
+    for (let i=0;i<4;i++){ g.save(); g.translate((i%2)*1240 + (1240-w)/2, (i>1?1754:0) + (1754-h)/2); g.scale(k,k); compose(g); g.restore(); }
+    g.strokeStyle = '#BBB'; g.lineWidth = 2; g.setLineDash([14,14]); g.beginPath(); g.moveTo(1240,0); g.lineTo(1240,3508); g.moveTo(0,1754); g.lineTo(2480,1754); g.stroke();
+    S.layout = was;
+    off.toBlob(b=>saveFile(`qr-${S.mode}-4-on-A4-${(S.payee.trim()||'qr').toLowerCase().replace(/\s+/g,'-')}.png`, b),'image/png');
+  });
+
+  document.getElementById('forget').addEventListener('click', ()=>{ try{ localStorage.removeItem(KEY); }catch(_){} started = false; location.reload(); });
+
   document.getElementById('dlSvg').addEventListener('click', ()=>{
     if (!ready()) return;
     const blob = new Blob([buildSvg()], {type:'image/svg+xml'});
@@ -944,7 +987,8 @@
   if (document.fonts && document.fonts.ready){
     document.fonts.ready.then(render);
   }
-  render();
+  restore(); render();
+  ['input','click','change'].forEach(e=>document.querySelector('aside').addEventListener(e, ()=>{ started = true; setTimeout(keep, 160); }));
 })();
 </script>
 </body>

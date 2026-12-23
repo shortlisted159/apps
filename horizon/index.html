@@ -139,7 +139,11 @@
     transition: box-shadow 0.6s ease;
   }
 
+  .fold { display: none; }
   @media (max-width: 720px) {
+    .fold { display: block; position: absolute; right: 12px; top: 14px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-edge); background: rgba(0,0,0,.35); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+    .story.small { padding-top: 12px; } .story.small h1 { font-size: 30px; margin: 4px 0; }
+    .story.small .lede, .story.small .hint, .story.small .controls { display: none; }
     .story { padding: 18px 18px 16px; border-radius: 18px; }
     h1 { font-size: 46px; margin-bottom: 8px; }
     .lede { font-size: 15px; }
@@ -171,6 +175,7 @@
 
   <section class="story glass">
     <h1>Horizon</h1>
+    <button class="fold" id="fold" type="button" aria-expanded="true">Hide the words</button>
     <p class="lede">A black hole, traced live by bending every ray of light around it. The glowing disk behind it is lifted into view by gravity, and one side burns brighter because it is rushing toward you.</p>
     <p class="hint">Drag to orbit. Scroll to zoom. Turn gravity off to see what you would see without it.</p>
 
@@ -370,6 +375,7 @@
   heat.addEventListener('input', () => { heatVal = heat.value / 100; heatOut.textContent = heat.value + '%'; });
 
   const fallBtn = document.getElementById('fall');
+  { const f = document.getElementById('fold'), st = document.querySelector('.story'); f.addEventListener('click', () => { const s = st.classList.toggle('small'); f.textContent = s ? 'Show the words' : 'Hide the words'; f.setAttribute('aria-expanded', !s); }); }
   const startFall = e => { if (e) e.preventDefault(); falling = true; fallBtn.classList.add('held'); fallBtn.textContent = 'Falling'; };
   const stopFall = () => { falling = false; fallBtn.classList.remove('held'); fallBtn.textContent = 'Hold to fall in'; };
   fallBtn.addEventListener('pointerdown', startFall);

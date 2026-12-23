@@ -169,6 +169,8 @@
         </div>
         <div class="actions">
           <button class="btn" type="button" id="saveCard">Save my star card</button>
+          <button class="btn quiet" type="button" id="calBtn">Add the date to my calendar</button>
+          <button class="btn quiet" type="button" id="linkBtn">Copy a link to this star</button>
           <button class="btn quiet" type="button" id="copyCap">Copy caption</button>
           <button class="btn quiet" type="button" id="again">Try another birthday</button>
           <span class="toast" id="toast" role="status"></span>
@@ -436,13 +438,30 @@
       const p = $('nextText'); p.innerHTML = '';
       p.append(nx.star.name === s.name ? 'Your birthday light touches ' : 'Next, your birthday light reaches ');
       const b = document.createElement('b'); b.textContent = nx.star.name; p.append(b);
-      p.append(` on ${fmtDate(nx.date)}. Put it in your calendar.`);
+      p.append(` on ${fmtDate(nx.date)}.`);
       $('nextDays').textContent = dleft.toLocaleString('en-GB');
-      panel.style.display = '';
+      panel.style.display = ''; $('calBtn').hidden = false;
     } else {
-      panel.style.display = 'none';
+      panel.style.display = 'none'; $('calBtn').hidden = true;
     }
   }
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  $('calBtn').addEventListener('click', () => {
+    const n = current.next, day = iso(current.nextArrive).replace(/-/g, ''), after = iso(new Date(current.nextArrive.getTime() + DAY_MS)).replace(/-/g, '');
+    const t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Birth Star//EN', 'BEGIN:VEVENT', `UID:${day}-${n.name.replace(/\W/g, '')}@birth-star`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+      `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${after}`, `SUMMARY:Your birthday light reaches ${n.name}`, `DESCRIPTION:The light that left Earth on the day you were born reaches ${n.name} around now\\, ${n.ly} light years away in ${n.con}.`,
+      'BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:Look up tonight', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/calendar' })); a.download = 'birth-star.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Open the file to add it to your calendar.');
+  });
+  // The date sits after the # so it never reaches a server
+  $('linkBtn').addEventListener('click', async () => {
+    const url = location.origin + location.pathname + '#' + iso(birthDate), text = 'I found your star. ' + url;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Your birth star', text: 'I found your star.', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); toast('Link copied. It opens on this star, and it does show the birth date.'); } catch { toast('Copy is blocked here.'); }
+  });
+  { const m = location.hash.match(/^#(\d{4}-\d{2}-\d{2})$/);
+    if (m) { dob.value = m[1]; if (dob.value) { document.querySelector('#ask p').textContent = 'Someone found your star and sent it to you. The light from your first day left Earth at the speed of light, and tonight it is reaching a real star.'; document.querySelector('#form .btn').textContent = 'Show me my star'; } } }
 
   $('again').addEventListener('click', () => {
     reveal.classList.remove('on'); result.classList.remove('show');
