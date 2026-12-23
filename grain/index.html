@@ -125,7 +125,7 @@
   .jars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 16px; align-items: start; }
   .jar { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
   .jar svg { width: 34px; height: 62px; overflow: visible; }
-  .jar .jl { font-family: var(--head); font-weight: 700; font-size: 10px; text-align: center; line-height: 1.1; min-height: 2.2em; }
+  .jar .jl { font-family: var(--head); font-weight: 700; font-size: 11.5px; text-align: center; line-height: 1.1; min-height: 2.2em; }
   .jar.pulse svg { animation: jarPulse .5s ease; }
   @keyframes jarPulse { 40% { transform: scale(1.12) rotate(-3deg); } }
   .chip { position: absolute; top: -4px; font-family: var(--head); font-weight: 900; font-size: 14px; animation: chipUp .9s ease-out forwards; pointer-events: none; }
@@ -456,6 +456,7 @@
     .qcard.enter, .qcard.leave, .plate { animation: none; }
     .jar.pulse svg, .chip, .opt.stamp::after { animation: none; }
   }
+@media(max-width:520px){.fact-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.fact-row .fact{padding:12px 10px!important}.fact-row .fact b{font-size:22px!important}.fact-row .fact span{font-size:13px;line-height:1.3;display:block}}
 </style>
 </head>
 <body>

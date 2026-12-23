@@ -28,6 +28,7 @@ main{max-width:1240px;margin:auto;padding:30px 22px 60px;display:grid;gap:22px}h
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.btn{min-height:56px;padding:0 22px;background:var(--lab);color:var(--sl);font-weight:700;border-radius:56px}.btn.quiet{background:none;color:var(--lab);box-shadow:inset 0 0 0 2.5px var(--lab)}.btn:disabled{opacity:.6}.toast{width:100%;min-height:1.5em;font-weight:600}
 @media(min-width:940px){main{padding-top:56px}body:not(.done) main{grid-template-columns:minmax(0,1fr) minmax(0,520px);column-gap:64px;align-items:start}#intro{grid-column:1}#pad{grid-column:1}#cutting{grid-column:2;grid-row:1/4;align-self:center;width:100%}.result.show{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;align-items:center;padding:30px 0 0 50px}.stats{grid-template-columns:repeat(2,auto)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html,body{overflow-x:clip}.kind-lbl{margin-top:14px}@media(max-width:700px){.wide{inset:-9%;box-shadow:0 0 0 16px var(--two)}.done .print-wrap{margin-block:8% 12%}}
 </style></head><body>
 <main>
   <section class="intro" id="intro"><h1>Nobody types the way you do.</h1><p>The gaps between your keystrokes are as personal as a signature. Type the line and watch yours get cut into a record, then play it back.</p></section>
@@ -174,7 +175,7 @@ main{max-width:1240px;margin:auto;padding:30px 22px 60px;display:grid;gap:22px}h
     return { pts, cx, cy, R0, A };
   }
   // each kind of typist gets a pressing of its own: sleeve, label, ink on the label, second colour
-  const PRESS = { Sculptor: ['#2F7A5B', '#F3E3BE', '#173A2C', '#E9683A'], Metronome: ['#2B5DA8', '#F6C945', '#152A52', '#F4F0E4'], Sprinter: ['#E5532D', '#FBE8C6', '#5A1708', '#1F2D5C'], 'Jazz player': ['#6A2C70', '#F6B53C', '#3A1240', '#F08A7B'], Wanderer: ['#1E8C93', '#F9D9CF', '#0B3F45', '#F2B632'] };
+  const PRESS = { Sculptor: ['#2F7A5B', '#F3E3BE', '#173A2C', '#E9683A'], Metronome: ['#234F92', '#F6C945', '#152A52', '#F4F0E4'], Sprinter: ['#E5532D', '#FBE8C6', '#5A1708', '#1F2D5C'], 'Jazz player': ['#6A2C70', '#F6B53C', '#3A1240', '#F08A7B'], Wanderer: ['#1E8C93', '#F9D9CF', '#0B3F45', '#F2B632'] };
   const press = () => info ? PRESS[info.kind] : ['#F2B632', '#D8432B', '#FFF3D6', '#1F2D5C'];
   function curve(g, pts, scale, cx, cy, upto) {
     const P = pts.slice(0, upto).map(p => ({ x: cx + (p.x - cx) * scale, y: cy + (p.y - cy) * scale })); if (P.length < 2) return; g.beginPath(); g.moveTo(P[0].x, P[0].y);

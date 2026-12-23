@@ -8,6 +8,7 @@ A payment card for your counter that is nice to look at and still scans.
 
 - Eight drawn designs: kolam, indigo print, truck art, floor tiles, cinema, chai, banana leaf, and one big and plain
 - Every card is read back by a scanner in the page before you can download it
+- No download until there is a real UPI ID, link or text in it, so nobody prints a sample
 - Card, A4 poster, phone story, or the code alone
 - Your details stay in your browser
 
