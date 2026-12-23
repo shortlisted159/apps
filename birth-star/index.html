@@ -10,28 +10,24 @@
 <link rel="canonical" href="https://birth-star-iota.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="Your birth star"><meta property="og:description" content="The light from the day you were born is still travelling. Tonight it is reaching a real star. Find out which one is yours.">
 <meta property="og:url" content="https://birth-star-iota.vercel.app/"><meta property="og:image" content="https://birth-star-iota.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23F4C95D' font-family='Georgia,serif'%3E★%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10214D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310214D'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23FF7D5C' font-family='Georgia,serif'%3E★%3C/text%3E%3C/svg%3E">
+<style>@font-face{font-family:"Jost";src:url("jost.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
 <style>
   :root {
-    --void: #000000;
-    --ink: #F5EBDD;
-    --ink-dim: rgba(245, 235, 221, 0.64);
-    --ink-faint: rgba(245, 235, 221, 0.40);
-    --amber: #E8A33D;
-    --gold: #F3C969;
-    --ember: #B8561E;
-    --glass: rgba(255, 238, 210, 0.05);
-    --glass-hi: rgba(255, 244, 222, 0.10);
-    --edge: rgba(243, 201, 105, 0.22);
-    --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-    --body: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+    --void: #10214D;
+    --ink: #FFFFFF;
+    --ink-dim: #C9D3EE;
+    --ink-faint: #93A3CF;
+    --amber: #FF7D5C;
+    --gold: #FFB199;
+    --ember: #FF7D5C;
+    --glass: #182C61;
+    --glass-hi: #182C61;
+    --edge: #4A62A8;
+    --display: "Jost", Futura, "Century Gothic", sans-serif;
+    --body: "Jost", Futura, "Century Gothic", sans-serif;
   }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #000000; --ink: #F5EBDD; } }
-  :root[data-theme="dark"] { --void: #000000; --ink: #F5EBDD; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { min-height: 100%; background: var(--void); color: var(--ink); }
@@ -47,39 +43,30 @@
   .ask { transition: opacity .8s ease, transform .8s ease, filter .8s ease; }
   .ask.gone { opacity: 0; transform: scale(0.96); filter: blur(6px); pointer-events: none; position: absolute; }
   .ask h1 {
-    font-family: var(--display); font-weight: 400; font-style: italic;
-    font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.012em;
-    max-width: 14ch;
-    background: linear-gradient(180deg, #FFF3D6 0%, var(--gold) 55%, var(--amber) 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 600; font-size: clamp(38px, 6vw, 66px); line-height: 1.08; letter-spacing: -0.02em; max-width: 17ch; color: #fff;
   }
-  .ask p { margin-top: 22px; font-size: 19px; line-height: 1.6; font-weight: 300; color: var(--ink-dim); max-width: 44ch; }
+  .ask p { margin-top: 22px; font-size: 19px; line-height: 1.6; font-weight: 400; color: var(--ink-dim); max-width: 44ch; }
 
   .glass {
     background: linear-gradient(160deg, var(--glass-hi), var(--glass) 60%);
     border: 1px solid var(--edge);
-    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
-    box-shadow: inset 0 1px 0 rgba(255,240,210,0.08), 0 30px 60px -30px rgba(0,0,0,0.9);
+    
   }
-  form { margin-top: 34px; display: flex; gap: 10px; padding: 8px; border-radius: 999px; max-width: 520px; }
+  form { margin-top: 34px; display: flex; gap: 10px; padding: 8px; border-radius: 14px; max-width: 520px; }
   form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   input[type=date] {
     flex: 1; min-width: 0; background: transparent; border: 0; color: var(--ink);
     font-family: var(--display); font-size: 22px; padding: 10px 18px; color-scheme: dark;
   }
-  input[type=date]::-webkit-calendar-picker-indicator { filter: invert(0.85) sepia(0.6) saturate(3) hue-rotate(-10deg); cursor: pointer; }
+  input[type=date]::-webkit-calendar-picker-indicator { cursor: pointer; }
   .btn {
-    border: 0; cursor: pointer; border-radius: 999px; padding: 14px 26px;
-    font-family: var(--display); font-style: italic; font-size: 19px; color: #1A0F02; white-space: nowrap;
-    background: radial-gradient(120% 180% at 30% 0%, #FFF1CF 0%, var(--gold) 40%, var(--amber) 78%, var(--ember) 130%);
-    box-shadow: 0 0 0 1px rgba(255,241,207,0.5) inset, 0 10px 36px -10px rgba(232,163,61,0.7);
-    transition: transform .2s ease, box-shadow .2s ease;
+    border: 0; cursor: pointer; border-radius: 9px; padding: 14px 24px; font-family: var(--display); font-weight: 600; font-size: 18px; color: #1B0A05; white-space: nowrap; background: var(--amber); transition: background .15s;
   }
-  .btn:hover { box-shadow: 0 0 0 1px rgba(255,241,207,0.6) inset, 0 10px 46px -6px rgba(232,163,61,0.9); }
+  .btn:hover { background: #FF9378; }
   .btn:active { transform: scale(0.97); }
-  .btn.quiet { background: transparent; color: var(--gold); box-shadow: 0 0 0 1px var(--edge) inset; }
-  .btn.quiet:hover { box-shadow: 0 0 0 1px var(--gold) inset; }
-  .err { margin-top: 14px; font-size: 15px; color: #F0B37A; min-height: 1.4em; font-style: italic; }
+  .btn.quiet { background: transparent; color: #fff; box-shadow: 0 0 0 1.5px #7288C7 inset; }
+  .btn.quiet:hover { box-shadow: 0 0 0 1.5px #fff inset; background: #182C61; }
+  .err { margin-top: 14px; font-size: 15px; color: #FFC2AF; min-height: 1.4em; }
 
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
@@ -94,23 +81,19 @@
   .reveal.on > *:nth-child(5) { transition-delay: 2.4s; }
   .reveal.on > *:nth-child(6) { transition-delay: 2.8s; }
 
-  .lead { font-size: 19px; line-height: 1.55; color: var(--ink-dim); font-weight: 300; max-width: 40ch; }
+  .lead { font-size: 19px; line-height: 1.55; color: var(--ink-dim); font-weight: 400; max-width: 40ch; }
   .star {
-    font-family: var(--display); font-style: italic; font-weight: 400;
-    font-size: clamp(64px, 13vw, 148px); line-height: 0.95; letter-spacing: -0.02em; margin: 10px 0 6px;
-    background: linear-gradient(180deg, #FFF6E0 0%, var(--gold) 50%, var(--amber) 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 40px rgba(243,201,105,0.25));
+    font-weight: 600; font-size: clamp(56px, 12vw, 128px); line-height: 1; letter-spacing: -0.03em; margin: 10px 0 12px; color: #fff;
     overflow-wrap: anywhere;
   }
   .where { font-size: 19px; line-height: 1.6; max-width: 46ch; }
-  .where em { color: var(--gold); font-style: italic; }
-  .share-line { margin-top: 18px; font-size: 16.5px; line-height: 1.55; color: var(--ink-dim); font-style: italic; max-width: 50ch; }
+  .where em { color: var(--gold); font-style: normal; font-weight: 500; }
+  .share-line { margin-top: 18px; font-size: 16.5px; line-height: 1.55; color: var(--ink-dim); max-width: 50ch; }
 
   .facts { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 20px; overflow: hidden; }
   .fact { padding: 20px 20px 18px; }
   .fact + .fact { border-left: 1px solid var(--edge); }
-  .fact strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; color: var(--ink); font-variant-numeric: lining-nums; }
+  .fact strong { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; color: var(--ink); font-variant-numeric: lining-nums; }
   .fact span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--ink-dim); }
 
   .next { margin-top: 18px; padding: 20px 22px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -120,7 +103,7 @@
   .count small { display: block; font-family: var(--body); font-size: 13.5px; color: var(--ink-dim); margin-top: 6px; text-align: right; }
 
   .actions { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .toast { font-size: 15px; font-style: italic; color: var(--gold); min-height: 1.3em; margin-left: 6px; }
+  .toast { font-size: 15px; color: var(--gold); min-height: 1.3em; margin-left: 6px; }
 
   @media (max-width: 640px) {
     main { align-items: start; padding-top: 12vh; }
@@ -302,7 +285,7 @@
 
   let warp = 0, warpTarget = 0, target = null, beam = 0;
   function drawField(t) {
-    ctx.fillStyle = 'rgba(0,0,0,' + (0.35 + 0.5 * (1 - warp)) + ')';
+    ctx.fillStyle = 'rgba(16,33,77,' + (0.35 + 0.5 * (1 - warp)) + ')';
     ctx.fillRect(0, 0, W, H);
     warp += (warpTarget - warp) * 0.06;
     const cx = W / 2, cy = H / 2, s = Math.max(W, H) * 0.6;
@@ -332,15 +315,15 @@
       const ex = W * 0.08, ey = H * 0.94;
       const bx = ex + (tx - ex) * easeOut(beam), by = ey + (ty - ey) * easeOut(beam);
       const g = ctx.createLinearGradient(ex, ey, bx, by);
-      g.addColorStop(0, 'rgba(243,201,105,0)'); g.addColorStop(1, 'rgba(243,201,105,0.55)');
+      g.addColorStop(0, 'rgba(255,177,153,0)'); g.addColorStop(1, 'rgba(255,177,153,0.55)');
       ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(bx, by); ctx.stroke();
       const pulse = 0.75 + 0.25 * Math.sin(t * 0.003);
       const glow = ctx.createRadialGradient(tx, ty, 0, tx, ty, 60 * pulse);
-      glow.addColorStop(0, `rgba(255,241,207,${0.9 * beam})`);
-      glow.addColorStop(0.15, `rgba(243,201,105,${0.5 * beam})`);
-      glow.addColorStop(1, 'rgba(232,163,61,0)');
+      glow.addColorStop(0, `rgba(255,255,255,${0.9 * beam})`);
+      glow.addColorStop(0.15, `rgba(255,177,153,${0.5 * beam})`);
+      glow.addColorStop(1, 'rgba(255,125,92,0)');
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(tx, ty, 60 * pulse, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = `rgba(255,241,207,${0.5 * beam})`; ctx.lineWidth = 0.8;
+      ctx.strokeStyle = `rgba(255,255,255,${0.5 * beam})`; ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.moveTo(tx - 26 * pulse, ty); ctx.lineTo(tx + 26 * pulse, ty); ctx.moveTo(tx, ty - 26 * pulse); ctx.lineTo(tx, ty + 26 * pulse); ctx.stroke();
     }
     requestAnimationFrame(drawField);
@@ -490,13 +473,13 @@
   // ---------- Share card ----------
   async function makeCard() {
     await document.fonts.ready;
-    try { await Promise.all([document.fonts.load('italic 140px "Bodoni Moda"'), document.fonts.load('300 40px "Newsreader"'), document.fonts.load('italic 40px "Newsreader"')]); } catch {}
+    try { await Promise.all([document.fonts.load('600 140px Jost'), document.fonts.load('400 40px Jost')]); } catch {}
     const Wc = 1080, Hc = 1350;
     const c = document.createElement('canvas'); c.width = Wc; c.height = Hc;
     const g = c.getContext('2d');
-    g.fillStyle = '#000'; g.fillRect(0, 0, Wc, Hc);
+    g.fillStyle = '#10214D'; g.fillRect(0, 0, Wc, Hc);
     const neb = g.createRadialGradient(800, 330, 0, 800, 330, 700);
-    neb.addColorStop(0, 'rgba(232,163,61,0.22)'); neb.addColorStop(0.4, 'rgba(184,86,30,0.08)'); neb.addColorStop(1, 'rgba(0,0,0,0)');
+    neb.addColorStop(0, 'rgba(255,125,92,0.22)'); neb.addColorStop(0.4, 'rgba(74,98,168,0.08)'); neb.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = neb; g.fillRect(0, 0, Wc, Hc);
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 520; i++) {
@@ -507,37 +490,37 @@
     // beam and star
     const tx = 830, ty = 300;
     const bg = g.createLinearGradient(60, 1290, tx, ty);
-    bg.addColorStop(0, 'rgba(243,201,105,0)'); bg.addColorStop(1, 'rgba(243,201,105,0.7)');
+    bg.addColorStop(0, 'rgba(255,177,153,0)'); bg.addColorStop(1, 'rgba(255,177,153,0.7)');
     g.strokeStyle = bg; g.lineWidth = 2; g.beginPath(); g.moveTo(60, 1290); g.lineTo(tx, ty); g.stroke();
     const gl = g.createRadialGradient(tx, ty, 0, tx, ty, 110);
-    gl.addColorStop(0, 'rgba(255,246,224,1)'); gl.addColorStop(0.12, 'rgba(243,201,105,0.7)'); gl.addColorStop(1, 'rgba(232,163,61,0)');
+    gl.addColorStop(0, 'rgba(255,255,255,1)'); gl.addColorStop(0.12, 'rgba(255,177,153,0.7)'); gl.addColorStop(1, 'rgba(255,125,92,0)');
     g.fillStyle = gl; g.beginPath(); g.arc(tx, ty, 110, 0, 6.283); g.fill();
-    g.strokeStyle = 'rgba(255,241,207,0.6)'; g.lineWidth = 1.5;
+    g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 1.5;
     g.beginPath(); g.moveTo(tx - 60, ty); g.lineTo(tx + 60, ty); g.moveTo(tx, ty - 60); g.lineTo(tx, ty + 60); g.stroke();
 
     const s = current.star;
     g.textBaseline = 'alphabetic';
-    g.fillStyle = 'rgba(245,235,221,0.72)';
-    g.font = '300 38px "Newsreader", Georgia, serif';
+    g.fillStyle = 'rgba(226,233,250,0.72)';
+    g.font = '400 38px Jost, Futura, sans-serif';
     wrap(g, `The light that left Earth the day I was born ${doing()}`, 90, 640, 860, 52);
 
-    let size = 150; g.font = `italic 400 ${size}px "Bodoni Moda", Didot, Georgia, serif`;
-    while (g.measureText(s.name).width > 900 && size > 60) { size -= 6; g.font = `italic 400 ${size}px "Bodoni Moda", Didot, Georgia, serif`; }
+    let size = 150; g.font = `600 ${size}px Jost, Futura, sans-serif`;
+    while (g.measureText(s.name).width > 900 && size > 60) { size -= 6; g.font = `600 ${size}px Jost, Futura, sans-serif`; }
     const tg = g.createLinearGradient(0, 760, 0, 760 + size);
-    tg.addColorStop(0, '#FFF6E0'); tg.addColorStop(0.5, '#F3C969'); tg.addColorStop(1, '#E8A33D');
+    tg.addColorStop(0, '#FFFFFF'); tg.addColorStop(0.5, '#FFFFFF'); tg.addColorStop(1, '#FFFFFF');
     g.fillStyle = tg; g.fillText(s.name, 84, 760 + size * 0.8);
 
     const y0 = 760 + size + 60;
-    g.fillStyle = '#F5EBDD'; g.font = '400 38px "Newsreader", Georgia, serif';
+    g.fillStyle = '#FFFFFF'; g.font = '400 38px Jost, Futura, sans-serif';
     const ly = s.ly < 20 ? s.ly.toFixed(1) : Math.round(s.ly);
     g.fillText(`${ly} light years away in ${s.con}`, 90, y0);
-    g.fillStyle = 'rgba(245,235,221,0.6)'; g.font = 'italic 300 32px "Newsreader", Georgia, serif';
+    g.fillStyle = 'rgba(226,233,250,0.6)'; g.font = '400 32px Jost, Futura, sans-serif';
     g.fillText(`Born ${fmtDate(birthDate)}`, 90, y0 + 52);
 
-    g.strokeStyle = 'rgba(243,201,105,0.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(90, 1190); g.lineTo(990, 1190); g.stroke();
-    g.fillStyle = 'rgba(245,235,221,0.7)'; g.font = 'italic 300 30px "Newsreader", Georgia, serif';
+    g.strokeStyle = 'rgba(255,177,153,0.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(90, 1190); g.lineTo(990, 1190); g.stroke();
+    g.fillStyle = 'rgba(226,233,250,0.7)'; g.font = '400 30px Jost, Futura, sans-serif';
     g.fillText('Which star is yours?', 90, 1250);
-    g.textAlign = 'right'; g.fillStyle = '#F3C969'; g.font = 'italic 400 30px "Bodoni Moda", Georgia, serif';
+    g.textAlign = 'right'; g.fillStyle = '#FFB199'; g.font = '600 30px Jost, Futura, sans-serif';
     g.fillText('Birth Star', 990, 1250);
     return await new Promise(res => c.toBlob(res, 'image/png'));
   }

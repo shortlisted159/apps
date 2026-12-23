@@ -10,9 +10,7 @@
 <meta property="og:url" content="https://horizon-bice-iota.vercel.app/"><meta property="og:image" content="https://horizon-bice-iota.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23F2A93B' font-family='Georgia,serif'%3E◉%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"Archivo";src:url("archivo.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
 <style>
   :root {
     --void: #000000;
@@ -24,8 +22,8 @@
     --glass: rgba(255, 238, 210, 0.055);
     --glass-edge: rgba(243, 201, 105, 0.20);
     --glass-hi: rgba(255, 244, 222, 0.10);
-    --display: "Bodoni Moda", "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
-    --body: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -74,15 +72,11 @@
   .ready .story, .ready .clocks { opacity: 1; transform: none; }
 
   h1 {
-    font-family: var(--display); font-style: italic; font-weight: 400;
-    font-size: clamp(52px, 7vw, 76px); line-height: 0.9; letter-spacing: -0.01em;
-    color: var(--gold);
-    background: linear-gradient(180deg, #FFF1CF 0%, var(--gold) 45%, var(--amber) 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    font-family: var(--display); font-weight: 700; font-size: clamp(40px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; color: #fff;
     margin-bottom: 14px;
   }
   .lede { font-size: 17px; line-height: 1.55; font-weight: 300; color: var(--ink); max-width: 34ch; }
-  .hint { font-size: 14.5px; line-height: 1.5; color: var(--ink-dim); font-style: italic; margin-top: 10px; }
+  .hint { font-size: 14.5px; line-height: 1.5; color: var(--ink-dim);  margin-top: 10px; }
 
   .controls { margin-top: 20px; display: grid; gap: 14px; }
   .row { display: grid; grid-template-columns: 88px 1fr 42px; align-items: center; gap: 12px; }
@@ -103,14 +97,14 @@
 
   .fall {
     margin-top: 20px; width: 100%; padding: 15px 20px; border-radius: 999px;
-    font-family: var(--display); font-style: italic; font-size: 21px; letter-spacing: 0.01em;
+    font-family: var(--display); font-weight: 600; font-size: 18px;
     color: #1A0F02; border: 0; cursor: pointer; user-select: none; -webkit-user-select: none;
-    background: radial-gradient(120% 180% at 30% 0%, #FFF1CF 0%, var(--gold) 40%, var(--amber) 75%, var(--ember) 130%);
-    box-shadow: 0 0 0 1px rgba(255,241,207,0.5) inset, 0 10px 40px -8px rgba(232,163,61,0.65);
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(255,241,207,0.5) inset;
     transition: transform .25s ease, box-shadow .25s ease;
     touch-action: none;
   }
-  .fall:hover { box-shadow: 0 0 0 1px rgba(255,241,207,0.6) inset, 0 10px 50px -6px rgba(232,163,61,0.85); }
+  .fall:hover { box-shadow: 0 0 0 1px rgba(255,241,207,0.6) inset; }
   .fall.held { transform: scale(0.97); box-shadow: 0 0 0 1px rgba(255,241,207,0.7) inset, 0 0 70px 4px rgba(243,201,105,0.9); }
 
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

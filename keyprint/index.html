@@ -10,58 +10,44 @@
 <link rel="canonical" href="https://keyprint-six.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="Keyprint"><meta property="og:description" content="Nobody types the way you do. Type one line, see your rhythm drawn, then hear it played back as music.">
 <meta property="og:url" content="https://keyprint-six.vercel.app/"><meta property="og:image" content="https://keyprint-six.vercel.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23F4C95D' font-family='Georgia,serif'%3EK%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#EFECE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1B1A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23FFFFFF' font-family='monospace'%3EK%3C/text%3E%3C/svg%3E">
+<style>@font-face{font-family:"Instrument Sans";src:url("instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:"Courier Prime";src:url("courier-prime-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Courier Prime";src:url("courier-prime-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:"Courier Prime";src:url("courier-prime-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}</style>
 <style>
   :root {
-    --void: #000000;
-    --ink: #F5EBDD;
-    --dim: rgba(245,235,221,0.62);
-    --faint: rgba(245,235,221,0.28);
-    --amber: #E8A33D;
-    --gold: #F3C969;
-    --ember: #C9602A;
-    --glass: rgba(255,238,210,0.05);
-    --glass-hi: rgba(255,244,222,0.10);
-    --edge: rgba(243,201,105,0.22);
-    --display: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
-    --body: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+    --void: #EFECE3;
+    --ink: #1B1B1A;
+    --dim: #55534D;
+    --faint: #8D897E;
+    --amber: #C62F1D;
+    --gold: #B32616;
+    --ember: #C62F1D;
+    --sheet: #FBFAF5;
+    --edge: #C9C4B6;
+    --display: "Courier Prime", "Courier New", monospace;
+    --body: "Instrument Sans", system-ui, sans-serif;
   }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #000000; --ink: #F5EBDD; } }
-  :root[data-theme="dark"] { --void: #000000; --ink: #F5EBDD; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { min-height: 100%; background: var(--void); color: var(--ink); }
   body {
     font-family: var(--body); -webkit-font-smoothing: antialiased;
-    background:
-      radial-gradient(900px 600px at 80% -10%, rgba(232,163,61,0.10), transparent 60%),
-      radial-gradient(700px 500px at -10% 110%, rgba(201,96,42,0.08), transparent 60%),
-      var(--void);
-    background-attachment: fixed;
+    background: var(--void);
   }
   main { width: min(980px, 100%); margin: 0 auto; padding: clamp(28px, 6vh, 72px) 20px 60px; }
 
   .glass {
-    background: linear-gradient(160deg, var(--glass-hi), var(--glass) 60%);
-    border: 1px solid var(--edge);
-    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
-    box-shadow: inset 0 1px 0 rgba(255,240,210,0.08), 0 30px 60px -30px rgba(0,0,0,0.9);
+    background: var(--sheet);
+    border: 1.5px solid var(--edge);
   }
 
   h1 {
-    font-family: var(--display); font-style: italic; font-weight: 400;
-    font-size: clamp(44px, 7vw, 84px); line-height: 0.98; letter-spacing: -0.015em; max-width: 13ch;
-    background: linear-gradient(180deg, #FFF3D6 0%, var(--gold) 55%, var(--amber) 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    font-family: var(--display); font-weight: 700; font-size: clamp(36px, 6vw, 66px); line-height: 1.06; letter-spacing: -0.045em; max-width: 16ch; color: var(--ink);
   }
-  .intro p { margin-top: 18px; font-size: 19px; line-height: 1.6; font-weight: 300; color: var(--dim); max-width: 46ch; }
+  .intro p { margin-top: 18px; font-size: 19px; line-height: 1.6; font-weight: 400; color: var(--dim); max-width: 46ch; }
 
   /* Typing stage */
-  .pad { margin-top: 34px; border-radius: 24px; padding: clamp(22px, 4vw, 38px); position: relative; cursor: text; }
+  .pad { margin-top: 34px; border-radius: 6px; padding: clamp(22px, 4vw, 38px); position: relative; cursor: text; }
   .target {
     font-family: var(--display); font-size: clamp(24px, 3.4vw, 36px); line-height: 1.5; letter-spacing: 0.005em;
     color: var(--faint); user-select: none; -webkit-user-select: none; overflow-wrap: break-word;
@@ -71,54 +57,47 @@
   .target .bad { color: var(--ember); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
   .target .cur { position: relative; }
   .target .cur::before {
-    content: ""; position: absolute; left: -1px; top: 12%; bottom: 8%; width: 2px; background: var(--gold);
-    box-shadow: 0 0 12px var(--gold); animation: blink 1s steps(2) infinite;
+    content: ""; position: absolute; left: -1px; top: 12%; bottom: 8%; width: 2px; background: var(--gold); animation: blink 1s steps(2) infinite;
   }
   .pad.idle .target .cur::before { animation: none; opacity: .6; }
   @keyframes blink { 50% { opacity: 0; } }
-  .pad-foot { margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--dim); font-style: italic; flex-wrap: wrap; }
+  .pad-foot { margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--dim); flex-wrap: wrap; }
   .pad-foot b { font-weight: 400; color: var(--gold); font-style: normal; font-variant-numeric: tabular-nums; }
   #cap { position: absolute; opacity: 0; left: 0; top: 0; width: 1px; height: 1px; border: 0; padding: 0; resize: none; }
-  .pad:focus-within { border-color: rgba(243,201,105,0.45); }
+  .pad:focus-within { border-color: var(--ink); }
 
   /* Result */
   .result { display: none; margin-top: 10px; }
   .result.show { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 34px; align-items: center; }
   .print-wrap { position: relative; aspect-ratio: 1; width: 100%; }
   #print { width: 100%; height: 100%; display: block; }
-  .kind-lbl { font-size: 16px; color: var(--dim); font-style: italic; }
+  .kind-lbl { font-size: 16px; color: var(--dim); }
   .kind {
-    font-family: var(--display); font-style: italic; font-weight: 400;
-    font-size: clamp(54px, 8vw, 92px); line-height: 0.95; margin: 4px 0 14px;
-    background: linear-gradient(180deg, #FFF6E0 0%, var(--gold) 50%, var(--amber) 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    font-family: var(--display); font-weight: 700; font-size: clamp(42px, 6.4vw, 72px); line-height: 1; letter-spacing: -0.05em; margin: 6px 0 14px; color: var(--ink); overflow-wrap: anywhere;
   }
   .kind-desc { font-size: 18.5px; line-height: 1.6; max-width: 36ch; }
-  .stats { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; overflow: hidden; }
+  .stats { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 6px; overflow: hidden; }
   .stat { padding: 16px 18px; }
   .stat:nth-child(odd) { border-right: 1px solid var(--edge); }
   .stat:nth-child(n+3) { border-top: 1px solid var(--edge); }
-  .stat strong { display: block; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; font-variant-numeric: lining-nums; }
+  .stat strong { display: block; font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; font-variant-numeric: lining-nums; }
   .stat span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--dim); }
-  .tell { margin-top: 16px; font-size: 16.5px; line-height: 1.55; color: var(--dim); font-style: italic; max-width: 40ch; }
+  .tell { margin-top: 16px; font-size: 16.5px; line-height: 1.55; color: var(--dim); max-width: 40ch; }
   .tell b { font-weight: 400; font-style: normal; color: var(--gold); }
 
-  .alike { margin-top: 18px; padding: 16px 18px; border-radius: 18px; font-size: 17px; line-height: 1.5; max-width: 42ch; }
+  .alike { margin-top: 18px; padding: 16px 18px; border-radius: 6px; font-size: 17px; line-height: 1.5; max-width: 42ch; }
   .alike b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.15; color: var(--gold); }
   .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .btn {
-    border: 0; cursor: pointer; border-radius: 999px; padding: 13px 22px;
-    font-family: var(--display); font-style: italic; font-size: 18px; color: #1A0F02; white-space: nowrap;
-    background: radial-gradient(120% 180% at 30% 0%, #FFF1CF 0%, var(--gold) 40%, var(--amber) 78%, var(--ember) 130%);
-    box-shadow: 0 0 0 1px rgba(255,241,207,0.5) inset, 0 10px 34px -10px rgba(232,163,61,0.7);
-    transition: transform .2s ease, box-shadow .2s ease;
+    border: 1.5px solid #1B1B1A; cursor: pointer; border-radius: 9px; padding: 12px 18px; font-family: var(--body); font-weight: 600; font-size: 16px; color: #fff; white-space: nowrap; background: #1B1B1A; box-shadow: 0 4px 0 #6B675C; transition: transform .08s, box-shadow .08s;
   }
-  .btn:hover { box-shadow: 0 0 0 1px rgba(255,241,207,0.6) inset, 0 10px 44px -6px rgba(232,163,61,0.9); }
-  .btn:active { transform: scale(0.97); }
-  .btn.quiet { background: transparent; color: var(--gold); box-shadow: 0 0 0 1px var(--edge) inset; }
-  .btn.quiet:hover { box-shadow: 0 0 0 1px var(--gold) inset; }
+  .btn:hover { background: #34332F; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 0 0 #6B675C; }
+  .btn.quiet { background: var(--sheet); color: var(--ink); box-shadow: 0 4px 0 var(--edge); border-color: #A8A294; }
+  .btn.quiet:hover { background: #fff; border-color: #1B1B1A; }
+  .btn.quiet:active { box-shadow: 0 0 0 var(--edge); }
   .btn:disabled { opacity: .5; cursor: default; }
-  .toast { font-size: 15px; font-style: italic; color: var(--gold); min-height: 1.3em; flex-basis: 100%; }
+  .toast { font-size: 15px; color: var(--gold); min-height: 1.3em; flex-basis: 100%; }
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
   .reveal > * { opacity: 0; transform: translateY(12px); transition: opacity 1s ease, transform 1s ease; }
@@ -327,30 +306,30 @@
     const { pts, cx, cy, R0, A } = geometry(size);
     upto = Math.min(upto, pts.length);
     g.clearRect(0, 0, size, size);
-    if (opts.bg) { g.fillStyle = '#000'; g.fillRect(0, 0, size, size); }
+    if (opts.bg) { g.fillStyle = '#EFECE3'; g.fillRect(0, 0, size, size); }
     // halo
     const halo = g.createRadialGradient(cx, cy, R0 * 0.2, cx, cy, R0 + A * 1.3);
-    halo.addColorStop(0, 'rgba(232,163,61,0.10)'); halo.addColorStop(0.6, 'rgba(232,163,61,0.04)'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+    halo.addColorStop(0, 'rgba(0,0,0,0)'); halo.addColorStop(0.6, 'rgba(0,0,0,0)'); halo.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, R0 + A * 1.3, 0, 7); g.fill();
     // guide ring
-    g.strokeStyle = 'rgba(243,201,105,0.10)'; g.lineWidth = 1;
+    g.strokeStyle = 'rgba(27,27,26,0.16)'; g.lineWidth = 1;
     g.beginPath(); g.arc(cx, cy, R0, 0, 7); g.stroke();
     // echo rings: fingerprint ridges
     const ridges = 11;
     for (let k = ridges; k >= 1; k--) {
       const s = 1 - k * 0.055;
-      g.strokeStyle = `rgba(243,201,105,${0.05 + 0.02 * (ridges - k) / ridges})`;
+      g.strokeStyle = `rgba(27,27,26,${0.10 + 0.03 * (ridges - k) / ridges})`;
       g.lineWidth = size / 900;
       strokeCurve(g, pts, s, cx, cy, upto);
     }
     // main line gradient
     const grad = g.createConicGradient ? g.createConicGradient(-Math.PI / 2, cx, cy) : null;
     if (grad) {
-      grad.addColorStop(0, '#C9602A'); grad.addColorStop(0.35, '#E8A33D'); grad.addColorStop(0.7, '#F3C969'); grad.addColorStop(1, '#FFF1CF');
+      grad.addColorStop(0, '#C62F1D'); grad.addColorStop(0.35, '#C62F1D'); grad.addColorStop(0.7, '#1B1B1A'); grad.addColorStop(1, '#1B1B1A');
       g.strokeStyle = grad;
-    } else g.strokeStyle = '#F3C969';
+    } else g.strokeStyle = '#C62F1D';
     g.lineWidth = size / 260; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.shadowColor = 'rgba(243,201,105,0.6)'; g.shadowBlur = size / 60;
+    g.shadowBlur = 0;
     strokeCurve(g, pts, 1, cx, cy, upto);
     g.shadowBlur = 0;
     // keystroke beads
@@ -358,28 +337,28 @@
       const p = pts[i];
       if (p.e.back) {
         const ox = Math.cos(p.ang), oy = Math.sin(p.ang);
-        g.strokeStyle = 'rgba(201,96,42,0.9)'; g.lineWidth = size / 400;
+        g.strokeStyle = 'rgba(198,47,29,0.9)'; g.lineWidth = size / 400;
         g.beginPath(); g.moveTo(p.x + ox * size * 0.012, p.y + oy * size * 0.012); g.lineTo(p.x + ox * size * 0.04, p.y + oy * size * 0.04); g.stroke();
         continue;
       }
       const rr = size * (0.0025 + Math.min(p.e.hold, 260) / 260 * 0.006);
-      g.fillStyle = p.e.right ? 'rgba(255,241,207,0.95)' : 'rgba(201,96,42,0.95)';
+      g.fillStyle = p.e.right ? 'rgba(27,27,26,0.95)' : 'rgba(198,47,29,0.95)';
       g.beginPath(); g.arc(p.x, p.y, rr, 0, 7); g.fill();
     }
     // playhead glow
     if (opts.head && upto > 0) {
       const p = pts[upto - 1];
       const hg = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, size * 0.05);
-      hg.addColorStop(0, 'rgba(255,246,224,0.95)'); hg.addColorStop(0.3, 'rgba(243,201,105,0.4)'); hg.addColorStop(1, 'rgba(243,201,105,0)');
+      hg.addColorStop(0, 'rgba(198,47,29,0.9)'); hg.addColorStop(0.3, 'rgba(198,47,29,0.4)'); hg.addColorStop(1, 'rgba(198,47,29,0)');
       g.fillStyle = hg; g.beginPath(); g.arc(p.x, p.y, size * 0.05, 0, 7); g.fill();
     }
     // centre
     if (info) {
-      g.textAlign = 'center'; g.fillStyle = '#F5EBDD';
-      g.font = `400 ${size * 0.1}px "Bodoni Moda", Didot, Georgia, serif`;
+      g.textAlign = 'center'; g.fillStyle = '#1B1B1A';
+      g.font = `700 ${size * 0.09}px "Courier Prime", monospace`;
       g.fillText(String(info.wpm), cx, cy + size * 0.02);
-      g.fillStyle = 'rgba(245,235,221,0.6)';
-      g.font = `italic 300 ${size * 0.028}px "Newsreader", Georgia, serif`;
+      g.fillStyle = 'rgba(60,58,53,0.6)';
+      g.font = `400 ${size * 0.028}px "Instrument Sans", sans-serif`;
       g.fillText('words per minute', cx, cy + size * 0.065);
     }
   }
@@ -515,30 +494,30 @@
   });
 
   async function makeCard() {
-    try { await Promise.all([document.fonts.load('italic 120px "Bodoni Moda"'), document.fonts.load('400 120px "Bodoni Moda"'), document.fonts.load('italic 300 40px "Newsreader"'), document.fonts.load('300 40px "Newsreader"')]); } catch {}
+    try { await Promise.all([document.fonts.load('700 120px "Courier Prime"'), document.fonts.load('400 40px "Instrument Sans"')]); } catch {}
     const W = 1080, H = 1350;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
-    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#EFECE3'; g.fillRect(0, 0, W, H);
     const neb = g.createRadialGradient(W * 0.8, 0, 0, W * 0.8, 0, 900);
-    neb.addColorStop(0, 'rgba(232,163,61,0.16)'); neb.addColorStop(1, 'rgba(0,0,0,0)');
+    neb.addColorStop(0, 'rgba(0,0,0,0)'); neb.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = neb; g.fillRect(0, 0, W, H);
     // print
     const pc = document.createElement('canvas'); pc.width = 900; pc.height = 900;
     drawPrint(pc.getContext('2d'), 900, events.length, info);
     g.drawImage(pc, 90, 40);
-    g.fillStyle = 'rgba(245,235,221,0.62)'; g.font = 'italic 300 36px "Newsreader", Georgia, serif';
+    g.fillStyle = 'rgba(60,58,53,0.62)'; g.font = '400 36px "Instrument Sans", sans-serif';
     g.fillText('I type like a', 90, 990);
     const tg = g.createLinearGradient(0, 1000, 0, 1120);
-    tg.addColorStop(0, '#FFF6E0'); tg.addColorStop(0.5, '#F3C969'); tg.addColorStop(1, '#E8A33D');
-    g.fillStyle = tg; g.font = 'italic 400 112px "Bodoni Moda", Didot, Georgia, serif';
+    tg.addColorStop(0, '#1B1B1A'); tg.addColorStop(1, '#1B1B1A');
+    g.fillStyle = tg; g.font = '700 104px "Courier Prime", monospace';
     g.fillText(info.kind, 84, 1100);
-    g.fillStyle = '#F5EBDD'; g.font = '300 34px "Newsreader", Georgia, serif';
+    g.fillStyle = '#1B1B1A'; g.font = '400 34px "Instrument Sans", sans-serif';
     g.fillText(`${info.steady}% steady  /  ${info.fixes} corrections  /  longest pause ${info.slow ? (info.slow.iv / 1000).toFixed(2) + ' s' : 'none'}`, 90, 1170);
-    g.strokeStyle = 'rgba(243,201,105,0.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(90, 1215); g.lineTo(990, 1215); g.stroke();
-    g.fillStyle = 'rgba(245,235,221,0.7)'; g.font = 'italic 300 30px "Newsreader", Georgia, serif';
+    g.strokeStyle = 'rgba(198,47,29,0.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(90, 1215); g.lineTo(990, 1215); g.stroke();
+    g.fillStyle = 'rgba(60,58,53,0.7)'; g.font = '400 30px "Instrument Sans", sans-serif';
     g.fillText("What's your keyprint?", 90, 1275);
-    g.textAlign = 'right'; g.fillStyle = '#F3C969'; g.font = 'italic 400 32px "Bodoni Moda", Georgia, serif';
+    g.textAlign = 'right'; g.fillStyle = '#C62F1D'; g.font = '700 32px "Courier Prime", monospace';
     g.fillText('Keyprint', 990, 1275);
     return await new Promise(res => c.toBlob(res, 'image/png'));
   }
