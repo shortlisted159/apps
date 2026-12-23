@@ -1,15 +1,22 @@
 # Apps
 
-Small web apps, each deployed as its own Vercel project. Vercel's Root Directory for each project is the app's folder.
+Five small web apps. Each folder is one app and one Vercel project, with no build step.
 
-| Folder | App |
-|---|---|
-| `grain/` | Grain: a field guide to you. A first sketch after 29 answers, a careers section (`work.js`), and Grain for Two (`two/`) |
-| `keyprint/` | Keyprint: how you type, drawn and played. Compare two people with a link |
-| `horizon/` | Horizon: a black hole traced live in the browser |
-| `birth-star/` | Your birth star. Add the next date to a calendar, or send a friend their star |
-| `qr-designer/` | QR Designer: UPI and link codes. Colours are darkened inside the code so it scans, and designs are remembered on the device |
+| | What it does | Live |
+|---|---|---|
+| [Birth Star](birth-star/) | The light from the day you were born is still travelling. Tonight it reaches a real star. Find yours. | [open](https://birth-star-iota.vercel.app) |
+| [Keyprint](keyprint/) | Nobody types the way you do. Type one line, see your rhythm drawn, and hear it as music. | [open](https://keyprint-six.vercel.app) |
+| [Horizon](horizon/) | A black hole traced live in the browser. | [open](https://horizon-bice-iota.vercel.app) |
+| [UPI QR designer](qr-designer/) | Good-looking QR codes for UPI payments and links that still scan. | [open](https://qr-designer-omega.vercel.app) |
+| [Grain](grain/) | The personality test for people who hate personality tests. | [open](https://grain-mocha-nu.vercel.app) |
 
-Each folder is self-contained. These began as Claude artifacts; `downloads-shim.js` in a folder turns the artifact-only Save feature into a normal browser download.
+![Birth Star](docs/birth-star.jpg)
+![Horizon](docs/horizon.jpg)
 
-Each folder also has `share.jpg` (1200x630), the picture shown when the link is shared. QR Designer keeps its two libraries in `qr-designer/vendor/`.
+Six more, including an option trading simulator and a Chrome extension, are in [shortlisted159/portfolio](https://github.com/shortlisted159/portfolio).
+
+## Working on these
+- Vercel's Root Directory for each project is the app's folder, so `docs/` is never deployed
+- `share.jpg` in each folder is the 1200x630 picture shown when the link is shared
+- `downloads-shim.js` makes Save work as a normal browser download
+- Each app keeps its own colours and type on purpose
