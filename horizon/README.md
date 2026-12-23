@@ -1,13 +1,13 @@
 # Horizon
 
-A black hole traced live in the browser.
+The view from a round window in a ship beside a black hole.
 
 **Open:** https://horizon-bice-iota.vercel.app
 
 ![Horizon on a computer and a phone](../docs/horizon.jpg)
 
 - Every ray of light is bent around the hole on your graphics card, many times a second
+- Hold the button to fall, and watch your watch drift away from the one at home
 - Turn gravity off to see the disk without it
-- Hold to fall in, and watch two clocks drift apart
 
-WebGL in one file, `index.html`. On an old phone it can run slowly.
+WebGL, no libraries. On an old phone it can run slowly.
