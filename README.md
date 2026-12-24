@@ -12,7 +12,7 @@ Sixteen small web apps. Each folder is one app with its own address and its own 
 | [Gym Buddy](gym-buddy/) | A workout plan for two that waits for you. | [open](https://two-lane-gym.vercel.app) |
 | [Expiry Day](expiry-day/) | A trading terminal for one option week, with pretend money. | [open](https://expiry-day.vercel.app) |
 | [Axiom](axiom/) | Mental maths games on an old calculator. | [open](https://play-axiom.vercel.app) |
-| [Polymath](polymath/) | A card catalogue of ideas, and a card on anything you ask for. | [open](https://polymath-cards.vercel.app) |
+| [Polymath](polymath/) | A card catalogue of ideas, a long read behind each one, and a card on anything you ask for. | [open](https://polymath-cards.vercel.app) |
 | [Morsel](morsel/) | Eight questions on a picnic blanket, each with the reason. | [open](https://play-morsel.vercel.app) |
 | [Barb](barb/) | A red pen for posts that sound like a chatbot. | [open](https://ask-barb.vercel.app) |
 | [Dry Run](dry-run/) | See which refunds an agent would have paid by mistake. | [open](https://dry-run-agent.vercel.app) |
