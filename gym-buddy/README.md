@@ -7,7 +7,7 @@ A workout plan for one or two people that waits for you.
 ![Gym Buddy on a computer and a phone](../docs/gym-buddy.jpg)
 
 ## What it does
-- 241 moves, each with a small moving figure, two plain cues and a video search
+- 241 moves, each with two plain cues, a video search and a figure that shows it. She waits at every step, you can tap a step to stop on it, and drag to see her from any side. Yellow is where you should feel it
 - Pick a goal (lose weight and tone up, build muscle, stay fit), how often you can go and how long you have
 - Workouts wait in a line. Take a day off and the next one is still next. After ten days away, the first one back is a set shorter
 - Two people can train together from one list. Each gets their own reps, sets and weights
@@ -18,6 +18,8 @@ A workout plan for one or two people that waits for you.
 ## How the plan is built
 Every workout is a list of jobs (squat, row, footwork, balance and so on). `plan.js` fills each job with a move that fits the person's equipment, experience, likes and sore spots. A move stays for about four rounds, so there is time to get better at it.
 
+Someone new who wants to lose weight gets simple moves with free weights or none, no jumps, easy cardio, and one set fewer for the first six workouts. The aim is to come back.
+
 The amounts follow the 2026 American College of Sports Medicine review: every big muscle about twice a week, and around ten sets a week for growth. Active minutes are measured against the World Health Organization's 150 to 300. It is general guidance, not medical advice, and it does not count food.
 
 ## Where things are
@@ -25,8 +27,9 @@ The amounts follow the 2026 American College of Sports Medicine review: every bi
 |---|---|
 | `moves.js` | every move, one line each |
 | `plan.js` | the rules: what is next, how many sets, what counts |
-| `figure.js` | the small person: two poses for each drawing, joints worked out in between |
+| `poses.js` | where her hips, hands and feet are at each step of a move, and what to say there |
+| `figure.js` | the small person: works out her knees and elbows, moves her, turns her and draws her |
 | `store.js` | saving, twice, on the phone. Nothing is sent anywhere |
 | `app.js`, `style.css` | the pages |
 
-`node test.js` builds 10,800 workouts for many kinds of people. It checks that nobody gets a move that loads a sore spot or needs equipment they do not have, and that a day off never moves the line.
+`node test.js` builds 10,800 workouts for many kinds of people. It checks that nobody gets a move that loads a sore spot or needs equipment they do not have, and that a day off never moves the line. It also checks that every hand and foot reaches its spot and that nobody sinks into the floor.

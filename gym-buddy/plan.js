@@ -22,7 +22,7 @@ const BIG = 'squat hinge lunge hpush vpush hpull vpull'.split(' ');
 function dose(p, x, easy) {
   const g = p.goal, big = BIG.includes(x.job); let sets = 3, n = g === 'muscle' ? (big ? 8 : 12) : g === 'lean' ? 12 : 10;
   if (big && g === 'muscle') sets = 4; if (x.job === 'jump') n = 6; if (x.job === 'throw') n = 8; if (['core', 'rot'].includes(x.job)) n = 10; if (x.job === 'calf') n = 15; if (x.unit === 'e' && n > 10) n = 10;
-  if (x.unit === 's' || x.unit === 'x') { n = { feet: 20, jump: 20, cond: g === 'muscle' ? 20 : 30, bal: 30, grip: 30 }[x.job] ?? 30; if (x.job === 'feet' || x.job === 'cond') sets = g === 'muscle' ? 3 : 4; if (x.job === 'bal') sets = 2; if (g === 'muscle' && x.job === 'core') n = 40; }
+  if (x.unit === 's' || x.unit === 'x') { n = { feet: 20, jump: 20, cond: g === 'muscle' ? 20 : 30, bal: 30, grip: 30 }[x.job] ?? 30; if (x.job === 'feet' || x.job === 'cond') sets = g === 'muscle' || p.lvl === 1 ? 3 : 4; if (x.job === 'bal') sets = 2; if (g === 'muscle' && x.job === 'core') n = 40; }
   if (x.job === 'warm') { sets = 1; n = x.unit === 's' ? 30 : 8; } if (x.job === 'stretch') { sets = 1; n = 30; }
   if (x.job === 'cardio') { sets = 1; n = { lean: { 30: 10, 45: 15, 60: 25 }, muscle: { 30: 5, 45: 8, 60: 10 }, fit: { 30: 8, 45: 12, 60: 20 } }[g][p.time]; }
   if (easy && sets > 2 && x.job !== 'cardio') sets--; return [sets, n];
@@ -53,20 +53,23 @@ const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 /* How often this workout was done before. The same moves stay for four rounds, so weights can go up, then half of them change. */
 const rounds = (p, k, day) => Object.keys(p.log).filter(d => +d < day && p.log[d].k === k && trained(p, +d)).length;
 const allowed = (p, x) => p.kit.includes(x.kit) && !p.nah[x.id] && ![...p.sore].some(s => x.sore.includes(s)) && (x.lvl <= p.lvl + (p.lvl > 1 ? 1 : 0) || p.fav[x.id]);
+/* starting out and here to lose weight: simple moves with free weights or none, nothing that jumps, and easy cardio. Coming back matters more than going hard */
+const simple = ps => ps.every(p => p.goal === 'lean' && p.lvl === 1), EASY = ['incline', 'bike', 'cross', 'walk'];
 /* what can stand in when a whole kind of move is out, for a sore shoulder or an empty gym */
 const NEAR = { squat: ['glute', 'quad'], hinge: ['glute', 'ham'], lunge: ['glute', 'calf'], quad: ['glute'], ham: ['glute'], hpush: ['chest', 'tri', 'core'], chest: ['hpush', 'tri'], vpush: ['delt', 'tri', 'bi'], delt: ['hpull', 'bi'], hpull: ['vpull', 'bi'], vpull: ['hpull', 'delt'], jump: ['feet', 'bal', 'glute'], feet: ['bal', 'cond', 'glute'], throw: ['rot', 'core', 'glute'], cond: ['feet', 'glute', 'core'], rot: ['core'], core: ['rot', 'glute'], grip: ['bi', 'core'], bal: ['glute', 'core'], tri: ['bi', 'glute'], bi: ['tri', 'hpull'], calf: ['bal', 'glute'], glute: ['ham', 'calf'], cardio: [], warm: [], stretch: [] };
 function choose(ps, job, seed, used, skip = 0) {
   const ok = x => !used.has(x.id) && ps.every(p => allowed(p, x)); let pool = LIST.filter(x => x.job === job && ok(x)); for (const j of ['cardio', 'warm', 'stretch'].includes(job) ? [] : [...NEAR[job], 'core', 'rot', 'glute', 'bal', 'feet', 'calf']) if (!pool.length) pool = LIST.filter(x => x.job === j && ok(x)); if (!pool.length) return null;
-  const fav = pool.filter(x => ps.some(p => p.fav[x.id])), rich = pool.filter(x => !BIG.includes(job) || 'dkbcm'.includes(x.kit) || (x.kit === 'p' && x.job === job)); const from = fav.length ? fav : rich.length ? rich : pool; const lvl = Math.max(...ps.map(p => p.lvl)), best = from.filter(x => x.lvl >= Math.min(lvl, 2)), use = best.length > 1 && lvl > 1 ? best : from;
+  const fav = pool.filter(x => ps.some(p => p.fav[x.id])), rich = pool.filter(x => !BIG.includes(job) || 'dkbcm'.includes(x.kit) || (x.kit === 'p' && x.job === job)); let from = fav.length ? fav : rich.length ? rich : pool; if (!fav.length && simple(ps)) { const plain = from.filter(x => job === 'cardio' ? EASY.includes(x.id) : 'ndkeo'.includes(x.kit)); if (plain.length > 1) from = plain; } const lvl = Math.max(...ps.map(p => p.lvl)), best = from.filter(x => x.lvl >= Math.min(lvl, 2)), use = best.length > 1 && lvl > 1 ? best : from;
   const x = use[(hash(seed + job) + skip) % use.length]; used.add(x.id); return x;
 }
 const EASE = 10; // this many days away and the first workout back is one set shorter
 const lastDay = (p, day) => Math.max(-1, ...Object.keys(p.log).map(Number).filter(d => d < day && trained(p, d)));
-const gentle = (p, day) => { const n = Object.keys(p.log).filter(d => +d < day && p.log[d].k && trained(p, +d)).length, l = lastDay(p, day); return p.lvl === 1 && n < 3 ? 'new' : l > 0 && day - l > EASE ? 'back' : ''; };
+const gentle = (p, day) => { const n = Object.keys(p.log).filter(d => +d < day && p.log[d].k && trained(p, +d)).length, l = lastDay(p, day); return p.lvl === 1 && n < (p.goal === 'lean' ? 6 : 3) ? 'new' : l > 0 && day - l > EASE ? 'back' : ''; };
 /* one workout for one person, or a shared one for two. Returns the ids in order. */
 function build(ps, k, day, me = 0) {
   const p = ps[me], shared = k[0] === 'T' && ps.length > 1, all = shared ? ps : [p], block = Math.floor(rounds(p, k, day) / 4), used = new Set(), out = [], put = x => x && out.push(x.id), time = Math.min(...all.map(q => q.time)), n = time === 30 ? 4 : time === 45 ? 5 : 7;
   let jobs = W[k][1].split(' ').slice(0, shared ? n - (time > 30 ? 1 : 0) : n); if (all.some(q => q.games) && !jobs.some(j => ['feet', 'bal', 'throw', 'jump'].includes(j))) jobs = [...jobs.slice(0, time === 30 ? 3 : 9), ['feet', 'bal', 'throw'][hash(k) % 3]];
+  if (simple(all)) jobs = jobs.map(j => ({ jump: 'cond', throw: 'bal' })[j] ?? j);
   const quick = j => ['feet', 'jump', 'throw'].includes(j); jobs = [...jobs.filter(quick), ...jobs.filter(j => !quick(j))]; // fast work first, while the legs are fresh
   for (let i = 0; i < (time === 30 ? 2 : 3); i++) put(choose(all, 'warm', k + 'w' + i + Math.floor(day / 7), used));
   jobs.forEach((j, i) => put(choose(all, j, k + (i % 2 ? Math.floor((block + 1) / 2) : Math.floor(block / 2)) + i, used)));
