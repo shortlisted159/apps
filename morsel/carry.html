@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Bringing your progress</title>
+<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f3f1ec;color:#1d1b18;font:18px/1.5 system-ui,sans-serif}main{max-width:430px;padding:28px}h1{font-size:28px;line-height:1.15;margin:0 0 10px}button,a.b{display:inline-block;font:600 17px system-ui,sans-serif;min-height:48px;box-sizing:border-box;padding:12px 20px;border:0;border-radius:8px;background:#1d1b18;color:#fff;margin:14px 8px 0 0;cursor:pointer;text-decoration:none}</style></head>
+<body><main><h1 id="h">Bringing your progress over</h1><p id="p">One moment.</p><div id="b"></div></main>
+<script>
+/* Morsel used to live inside the portfolio. A browser keeps saved progress per address, so the old page hands it over here, once.
+   It is passed from one tab to the other on this device. Nothing is put in the link and nothing goes to a server. */
+(function () {
+  var KEYS = ["morsel-state-v1"], FROM = ["https://sanjuktasingha.vercel.app", "https://portfolio-phi-khaki-ld0kixjk2l.vercel.app"], $ = function (i) { return document.getElementById(i); }, got = false;
+  function say(h, p) { $('h').textContent = h; $('p').textContent = p; }
+  function open_(to) { location.replace('/' + (/^[?#]/.test(to || '') ? to : '')); }
+  function btn(t, f) { var b = document.createElement('button'); b.textContent = t; b.onclick = f; $('b').append(b); }
+  addEventListener('message', function (e) {
+    if (got || FROM.indexOf(e.origin) < 0 || !e.data || e.data.app !== 'morsel' || typeof e.data.saved !== 'object') return; got = true;
+    var put = function () { try { KEYS.forEach(function (k) { var v = e.data.saved[k]; if (typeof v === 'string') localStorage.setItem(k, v); else localStorage.removeItem(k); }); e.source.postMessage({ moved: true }, e.origin); open_(e.data.to); } catch (x) { say('This browser is not letting me save', 'Your progress is still safe at the old address.'); btn('Open anyway', function () { open_(e.data.to); }); } };
+    var here = KEYS.some(function (k) { try { return localStorage.getItem(k) !== null; } catch (x) { return false; } });
+    if (!here) return put();
+    say('You already have progress here', 'Which one do you want to keep?'); btn('The one from the old address', put); btn('The one already here', function () { e.source.postMessage({ moved: true }, e.origin); open_(e.data.to); });
+  });
+  if (window.opener) FROM.forEach(function (o) { try { window.opener.postMessage({ ready: 'morsel' }, o); } catch (x) {} });
+  setTimeout(function () { if (!got) { say('Nothing to bring over', 'Open the old link again if you had progress there.'); btn('Start here', function () { open_(''); }); } }, window.opener ? 4000 : 0);
+})();
+</script></body></html>
