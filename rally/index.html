@@ -34,11 +34,11 @@
         <button data-v="ft" aria-pressed="false">feet + inches</button>
       </div>
       <div id="obCm" class="obField" style="display: flex;">
-        <input id="obHeightCm" aria-label="Your height in cm" type="number" inputmode="numeric" min="120" max="220" placeholder="e.g. 170"><span>cm</span>
+        <input autocomplete="off" id="obHeightCm" aria-label="Your height in cm" type="number" inputmode="numeric" min="120" max="220" placeholder="e.g. 170"><span>cm</span>
       </div>
       <div id="obFt" class="obField" style="display:none">
-        <input id="obFeet" type="number" inputmode="numeric" min="3" max="7" placeholder="5"><span>ft</span>
-        <input id="obInch" type="number" inputmode="numeric" min="0" max="11" placeholder="7"><span>in</span>
+        <input autocomplete="off" id="obFeet" type="number" inputmode="numeric" min="3" max="7" placeholder="5"><span>ft</span>
+        <input autocomplete="off" id="obInch" type="number" inputmode="numeric" min="0" max="11" placeholder="7"><span>in</span>
       </div>
       <p class="obWhy">This is the only measurement the app needs: it uses your height to turn swing speed into real numbers. Skip it and everything else still works.</p>
     </div>
@@ -90,7 +90,7 @@
         <button data-v="custom" aria-pressed="false">Custom</button>
       </div>
       <div id="customWrap" style="display:none">
-        <input id="customReps" type="number" inputmode="numeric" min="1" max="200" placeholder="e.g. 15">
+        <input autocomplete="off" id="customReps" type="number" inputmode="numeric" min="1" max="200" placeholder="e.g. 15">
         <span>swings</span>
       </div>
     </div>

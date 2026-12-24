@@ -31,6 +31,7 @@ The supply chain game is at [play-knock-on.vercel.app](https://play-knock-on.ver
 
 ## Working on these
 - Vercel's Root Directory for each project is the app's folder, so `docs/` is never deployed
+- Axiom, Gym Buddy, Morsel, Polymath and Tally can be added to a phone's home screen, and work with no signal (`sw.js`, `manifest.webmanifest`)
 - `share.jpg` in each folder is the 1200x630 picture shown when the link is shared
 - `downloads-shim.js` makes Save work as a normal browser download
 - Each app keeps its own colours and type on purpose
