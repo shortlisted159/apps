@@ -89,4 +89,4 @@ $('run').onclick=()=>{const p=SL.parse($('ta').value);if(p.turns.filter(t=>t.who
 $('copy').onclick=async()=>{const p=SL.parse($('ta').value),r=p.turns.length?SL.review(p.turns):{finds:[]},seen={},T=r.finds.filter(f=>!seen[f.c]&&(seen[f.c]=1)).map(f=>({test:SL.CHECKS[f.c].n,at:SL.clock(f.t),failed_because:f.what,must:SL.CHECKS[f.c].fix,measure:SL.CHECKS[f.c].m}));if(!T.length){$('msg').textContent='No failures here, so there is nothing to test yet.';return}const s=JSON.stringify({tests:T,transcript:$('ta').value},null,2);try{await navigator.clipboard.writeText(s);$('msg').textContent=`Copied ${T.length} test${T.length>1?'s':''} with the transcript.`}catch(e){$('ta').value=s;$('msg').textContent='Copy was blocked, so the tests are in the box.'}};
 show();
 }
-</script></body></html>
+</script><script src="relay.js" data-app="second-listen"></script></body></html>

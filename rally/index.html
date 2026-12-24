@@ -34,7 +34,7 @@
         <button data-v="ft" aria-pressed="false">feet + inches</button>
       </div>
       <div id="obCm" class="obField" style="display: flex;">
-        <input id="obHeightCm" type="number" inputmode="numeric" min="120" max="220" placeholder="e.g. 170"><span>cm</span>
+        <input id="obHeightCm" aria-label="Your height in cm" type="number" inputmode="numeric" min="120" max="220" placeholder="e.g. 170"><span>cm</span>
       </div>
       <div id="obFt" class="obField" style="display:none">
         <input id="obFeet" type="number" inputmode="numeric" min="3" max="7" placeholder="5"><span>ft</span>
@@ -166,4 +166,4 @@
 
 
 
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js"></script><script src="relay.js" data-app="rally"></script></body></html>

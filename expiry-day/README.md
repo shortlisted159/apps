@@ -9,6 +9,7 @@ A trading terminal for one option week, with pretend money. Prices move while yo
 For learning only. DALAL 50 is an invented index and the money is not real. Not investment advice, and not connected to any exchange or broker.
 
 ## What is in it
+- One market a week that is the same for everyone, with a table. Only your first try counts
 - Candles with volume and an average line. 15 minute, hour and day views, zoom and drag
 - Option chain with live prices and delta. Market, limit and stop orders
 - Positions that net off as they do at a broker, margin, and a margin call if you run out

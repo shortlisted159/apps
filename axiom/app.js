@@ -452,6 +452,7 @@ function renderResultGrid(items){
 }
 function renderResults(accent, o){
   setAccent('#resultView', accent);
+  const bd = $('#board'); if(bd){ bd.hidden = true; bd.innerHTML = ''; }
   $('#resultEyebrow').textContent = o.eyebrow || '';
   $('#resultUnit').textContent = o.unit || 'POINTS';
   $('#resultTitle').textContent = o.title || '';
@@ -637,6 +638,7 @@ function showDaily(k, earned){
     grid:[ {label:'right', value: right + ' of 6'}, {label:'time', value:fmtClock(secs*1000)}, {label:'best streak', value:state.bestStreak + (state.bestStreak === 1 ? ' day' : ' days')} ],
     primaryLabel:'Play Lightning', primary:()=> launchGame('lightning'), earned, share: m.length ? ()=> shareDaily(k) : null, shareLabel:"Share today's score"
   });
+  if(AX.board) AX.board('axiom-daily', rec.score || 0);
   if(earned){ tone('win'); if(right >= 5) confettiBurst(); }
   updateHome();
 }

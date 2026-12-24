@@ -36,3 +36,13 @@ The supply chain game is at [play-knock-on.vercel.app](https://play-knock-on.ver
 - Each app keeps its own colours and type on purpose
 - Ten of these used to be folders inside the portfolio. `carry.html` lets someone who used the old link bring their saved progress with them. It passes between two tabs on their own device
 - `tests/walk.py` opens every screen at 390, 820 and 1366 pixels wide and reports text that is cut off, overlapping, faint or small. The workout plans, the trading rules, Barb's notes and the Polymath cards have a `test.js` in their folder
+
+## The shared backend
+A few apps need two phones to talk, so they share one small backend called Relay. It is a Cloudflare Worker with Durable Objects, and the code is in [portfolio/operator](https://github.com/shortlisted159/portfolio/tree/main/operator#relay). `relay.js` here is the browser half.
+
+- **Axiom**: a live race for two, and tables for the day
+- **Expiry Day**: one shared market each week, with a table
+- **Tally**: two phones kept in step, locked in the browser so the server cannot read the days
+- **Visits**: these apps count how often they are opened and used. A number per day, with no cookies, no ids and nothing about who. Barb, Dry Run, Grain and Gym Buddy do not count anything
+
+`tests/live.py`, `tests/pair.py` and `tests/sweep.py` check it in a real browser.

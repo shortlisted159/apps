@@ -29,6 +29,7 @@
       <div class="duel" id="duel" hidden><h2>You have been challenged</h2><p id="duelText"></p><button class="primary-button" id="duelGo"><span>Take them on</span></button></div>
 
       <button class="primary-button daily" id="dailyButton"><span>Begin today's set</span><b id="dailyStatus">0 of 6</b></button>
+      <button class="share-button live-button" id="raceButton">Race a friend, live</button>
       <div class="goals" id="goals" aria-label="Three goals for today"></div>
 
       <div class="game-grid" id="gameGrid"></div>
@@ -57,6 +58,7 @@
         <div class="game-stat tnum" id="gameStat">00:00</div>
       </div>
       <div class="game-bar" id="gameBar"><span></span></div>
+      <div class="rival" id="rival" hidden></div>
       <div class="stage" id="stage"></div>
     </section>
 
@@ -65,9 +67,10 @@
       <p class="eyebrow" id="resultEyebrow">Set complete</p>
       <div class="result-seal"><span id="resultScore" class="tnum">0</span><small id="resultUnit">POINTS</small></div>
       <div class="result-grid cols-3" id="resultGrid"></div>
-      <h1 id="resultTitle">Nicely reasoned.</h1>
+      <h2 id="resultTitle">Nicely reasoned.</h2>
       <p id="resultCopy">A clean finish.</p>
       <div class="earned" id="earned"></div>
+      <div class="today-board" id="board" hidden></div>
       
       <div class="result-actions">
         <button class="primary-button" id="resultPrimary"><span>Play again</span></button>
@@ -98,6 +101,8 @@
   <script src="app.js"></script>
   <script src="progress.js"></script>
   <script src="extra.js"></script>
+  <script src="relay.js" data-app="axiom"></script>
+  <script src="live.js"></script>
   <script src="games.js"></script>
 
 

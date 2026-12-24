@@ -26,7 +26,7 @@ reg({
   start(api){
     const DURATION = 60, best = S().best.lightning || 0, duel = api.opts.beat != null, beat = api.opts.beat;
     let score=0, solved=0, errors=0, combo=0, bestCombo=0, input='', cur=null, ended=false, tries=0, t0=0, passed=false;
-    let lastSolve = 0, n = 0, lvl = api.base < 0 ? Math.min(3, Math.floor(api.skill)) : [0,2,4][api.base];
+    let lastSolve = 0, n = 0, lvl = api.opts.live ? 1 : api.base < 0 ? Math.min(3, Math.floor(api.skill)) : [0,2,4][api.base];
     const seed = api.opts.seed || Math.random().toString(36).slice(2,8);
     api.rng = AX.mulberry32(AX.hash('duel-' + seed));
 
@@ -59,7 +59,7 @@ reg({
     function correct(){
       const t = api.now(), dt = (t - lastSolve)/1000; lastSolve = t;
       combo++; bestCombo = Math.max(bestCombo, combo); solved++;
-      score += (10 + Math.floor(lvl)*2 + Math.max(0, Math.round(14 - dt*4))) * mult();
+      score += (10 + Math.floor(lvl)*2 + Math.max(0, Math.round(14 - dt*4))) * mult(); if(api.opts.live) api.opts.live.tick(score);
       lvl = Math.min(8, lvl + (dt < 3 ? .34 : dt < 6 ? .2 : .05));
       scoreEl.textContent = score; syncCombo(); lastEl.textContent = ''; tellGoal();
       inputEl.classList.add('flash-ok'); api.timeout(()=> inputEl.classList.remove('flash-ok'), 200);
@@ -101,6 +101,7 @@ reg({
         grid:[ {label:'SOLVED', value:solved}, {label:'in a row', value:bestCombo}, {label:'TOP SCORE', value:Math.max(score, S().best.lightning||0), pbKey:true} ],
         primaryLabel:'Run it back', primary:()=> AX.launchGame('lightning', beat != null ? { seed, beat } : {})
       });
+      if(api.opts.live) api.opts.live.end(score); else if(AX.board) AX.board('axiom-lightning', score);
     }
   }
 });

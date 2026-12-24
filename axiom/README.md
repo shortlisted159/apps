@@ -22,6 +22,6 @@ An old desk calculator that wants to race you. Seven mental maths games, a daily
 - `progress.js` has the points, unlocks, goals and the week strip
 - `styles.css` is layout, `look.css` is the calculator
 
-A challenge link carries a seed. The same seed gives the same sums, so nothing is stored on a server. That also means a score in a link can be edited, so treat it as a dare and not a leaderboard.
+A challenge link carries a seed. The same seed gives the same sums, so a dare needs no server. Two things do use one, the small [Relay](https://github.com/shortlisted159/portfolio/tree/main/operator#relay): a live race for two, where both phones start on the same sum at the same moment, and a table of the day's scores, posted only if you type a name. Scores come from the phones that played, so treat the table as fun and not proof.
 
 Progress is kept in the browser on your device. Plain HTML, CSS and JavaScript, no build step.

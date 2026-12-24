@@ -375,7 +375,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
 @keyframes seal{from{transform:scale(.82);opacity:0}to{transform:none;opacity:1}}
 .result-seal span{font:44px/1 var(--serif);font-variant-numeric:tabular-nums}
 .result-seal small{color:var(--accent);font-size:8px;letter-spacing:.2em;margin-top:8px}
-.result-view h1{font:400 40px/1 var(--serif);margin:6px 0 12px;letter-spacing:-.02em}
+.result-view h2{font:400 40px/1 var(--serif);margin:6px 0 12px;letter-spacing:-.02em}
 .result-view>p:not(.eyebrow){color:var(--muted);font:15px/1.5 var(--serif);margin:0 auto;max-width:290px}
 .result-grid{display:grid;border:1px solid var(--hair);border-radius:12px;margin:30px 0 14px;overflow:hidden}
 .result-grid.cols-3{grid-template-columns:repeat(3,1fr)}

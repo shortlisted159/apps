@@ -14,7 +14,7 @@ A card catalogue of ideas worth knowing. Read a card in three minutes, or the lo
 - **On this day**, from Wikipedia's daily feed
 - A filed card comes back after 1 day, then 3, 7, 21 and 60. Miss one and it returns tomorrow
 - **Threads**: 79 strings between cards that explain each other. File both ends and the string turns red
-- No account, no key, no server. Your cards stay in your browser, and a code moves them to another device
+- No account and no key. Your cards stay in your browser, and a code moves them to another device
 
 ## Files
 - `cards1.js`, `cards2.js`: the written cards. The first line of each file says what the letters mean. In a question the right answer comes first and the page shuffles them
