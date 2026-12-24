@@ -1,6 +1,6 @@
 # Apps
 
-Fifteen small web apps. Each folder is one app with its own address and its own Vercel project, and no build step.
+Sixteen small web apps. Each folder is one app with its own address and its own Vercel project, and no build step.
 
 | | What it does | Live |
 |---|---|---|
@@ -9,6 +9,7 @@ Fifteen small web apps. Each folder is one app with its own address and its own 
 | [Horizon](horizon/) | The view from a ship beside a black hole. | [open](https://horizon-bice-iota.vercel.app) |
 | [UPI QR designer](qr-designer/) | A payment card for your counter that still scans. | [open](https://qr-designer-omega.vercel.app) |
 | [Grain](grain/) | The personality test for people who hate personality tests. | [open](https://grain-mocha-nu.vercel.app) |
+| [Gym Buddy](gym-buddy/) | A workout plan for two that waits for you. | [open](https://two-lane-gym.vercel.app) |
 | [Expiry Day](expiry-day/) | A trading terminal for one option week, with pretend money. | [open](https://expiry-day.vercel.app) |
 | [Axiom](axiom/) | Mental maths games on an old calculator. | [open](https://play-axiom.vercel.app) |
 | [Polymath](polymath/) | A card catalogue of ideas, and a card on anything you ask for. | [open](https://polymath-cards.vercel.app) |
@@ -26,7 +27,7 @@ Fifteen small web apps. Each folder is one app with its own address and its own 
 ![Expiry Day](docs/expiry-day.jpg)
 ![Polymath](docs/polymath.jpg)
 
-The supply chain game is in [shortlisted159/knock-on](https://github.com/shortlisted159/knock-on), and the site that links to all of these is in [shortlisted159/portfolio](https://github.com/shortlisted159/portfolio).
+The supply chain game is at [play-knock-on.vercel.app](https://play-knock-on.vercel.app), and the site that links to all of these is in [shortlisted159/portfolio](https://github.com/shortlisted159/portfolio).
 
 ## Working on these
 - Vercel's Root Directory for each project is the app's folder, so `docs/` is never deployed
@@ -34,4 +35,4 @@ The supply chain game is in [shortlisted159/knock-on](https://github.com/shortli
 - `downloads-shim.js` makes Save work as a normal browser download
 - Each app keeps its own colours and type on purpose
 - Ten of these used to be folders inside the portfolio. `carry.html` lets someone who used the old link bring their saved progress with them. It passes between two tabs on their own device
-- `tests/walk.py` opens every screen at 390, 820 and 1366 pixels wide and reports text that is cut off, overlapping, faint or small. The trading rules, Barb's notes and the Polymath cards have a `test.js` in their folder
+- `tests/walk.py` opens every screen at 390, 820 and 1366 pixels wide and reports text that is cut off, overlapping, faint or small. The workout plans, the trading rules, Barb's notes and the Polymath cards have a `test.js` in their folder
