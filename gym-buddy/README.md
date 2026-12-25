@@ -7,7 +7,7 @@ A workout plan for one or two people that waits for you.
 ![Gym Buddy on a computer and a phone](../docs/gym-buddy.jpg)
 
 ## What it does
-- 241 moves, each with two plain cues, a video search and a figure that shows it. She waits at every step, you can tap a step to stop on it, and drag to see her from any side. Yellow is where you should feel it
+- 261 moves, 20 of them combinations like a squat into a press, each with two plain cues, a video search and a figure that shows it. She waits at every step, you can tap a step to stop on it, and drag to see her from any side. Yellow is where you should feel it
 - Pick a goal (lose weight and tone up, build muscle, stay fit), how often you can go and how long you have
 - Workouts wait in a line. Take a day off and the next one is still next. After ten days away, the first one back is a set shorter
 - Two people can train together from one list. Each gets their own reps, sets and weights
@@ -16,11 +16,10 @@ A workout plan for one or two people that waits for you.
 - Works with no signal, and can be added to a phone's home screen
 
 ## How the plan is built
-Every workout is a list of jobs (squat, row, footwork, balance and so on). `plan.js` fills each job with a move that fits the person's equipment, experience, likes and sore spots. A move stays for about four rounds, so there is time to get better at it.
+Every workout is a list of jobs (squat, row, footwork, balance and so on). `plan.js` fills each job with a move that fits the person's equipment, experience, likes and sore spots. 
+To lose weight or stay fit, each day works a different part of the body: legs, chest and shoulders, core and agility, back and arms, then the whole body. Every day opens with mobility and has agility work, a combination and core. The moves change each time, and nothing from the last few workouts comes back while there is something else to pick. To build muscle, a move stays for about four rounds so the weight can go up.
 
-Say how many of your workouts are classes and the gym days that are left each cover the whole body. A long class or game makes the next gym day one set shorter.
-
-Someone new who wants to lose weight gets simple moves with free weights or none, no jumps, easy cardio, and one set fewer for the first six workouts. The aim is to come back.
+Classes fill part of the week, so with up to three gym days the upper body is one workout instead of two. A long class or game makes the next gym day one set shorter. Someone new gets one set fewer for three workouts, then harder combinations, and after eight workouts harder free-weight moves.
 
 The amounts follow the 2026 American College of Sports Medicine review: every big muscle about twice a week, and around ten sets a week for growth. Active minutes are measured against the World Health Organization's 150 to 300. It is general guidance, not medical advice, and it does not count food.
 

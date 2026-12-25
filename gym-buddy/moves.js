@@ -221,6 +221,26 @@ skierg|Ski machine|r|0256|cardio|2|skierg|s|Pull down with your whole body|ski e
 walk|Brisk walk|n|46|cardio|1|walk||Outside is fine. Swing your arms||m
 swim|Swim|n|0126|cardio|1|swim||Any stroke, easy laps||m
 catcow|Cat and cow|n|05|warm|1|catcow||Round your back, then let it sink
+kneedrive|Lunge to knee drive|d|457|cleg|1|kneedrive|k|Step back into a lunge, then stand up and lift that knee|reverse lunge knee drive|e
+squatraise|Squat to calf raise|d|45|cleg|1|squatraise|k|Squat, stand, and carry on up to your toes|squat to calf raise
+bridgemarch|Bridge march|n|45|cleg|1|bridgemarch||Hips up and level. Lift one foot, then the other|glute bridge march|e
+sidecurtsy|Side lunge to curtsy|n|47|cleg|2|sidecurtsy|k|Step out wide, then cross the same leg behind you|side lunge to curtsy lunge|e
+bridgepress|Bridge and floor press|d|354|cpush|1|bridgepress||Keep your hips up while you press|glute bridge floor press
+curlpress|Curl and press|d|21|cpush|1|curlpress|s|Curl to your shoulders, then press overhead|dumbbell curl to press
+raise2|Front and side raise|d|2|cpush|1|raise2|s|Lift in front, lower, then lift to the sides. Go light|front raise to lateral raise
+plankdog|Plank to down dog|n|235|cpush|1|plankdog|sw|From a plank, push your hips high, then come back|plank to downward dog
+tpush|Push-up to side reach|n|325|cpush|2|tpush|sw|Push up, then open one arm to the ceiling. Knees down is fine|push up to side plank rotation|e
+rdlrow|Deadlift and row|d|041|cpull|1|rdlrow|b|Push your hips back, row once, then stand|romanian deadlift to row
+squatrow|Squat and row|e|04|cpull|1|squatrow|k|Sit back with long arms, then stand and row|squat to band row
+rowkick|Row to kickback|d|01|cpull|1|rowkick|b|Row, then straighten your arms behind you|dumbbell row to tricep kickback
+superpull|Floor pull-down|n|02|cpull|1|superpull||On your front, chest up. Reach long, then pull your elbows in|superman lat pull down
+sqpress|Squat to press|d|42|cfull|1|thruster|ks|Squat, then press as you stand. Start light|dumbbell squat to press
+lungecurl|Lunge and curl|d|41|cfull|1|lungecurl|k|Step back into a lunge and curl at the bottom|reverse lunge bicep curl|e
+lungetwist|Lunge with a twist|d|45|cfull|1|lungetwist|k|Step back into a lunge, then turn over your front leg|lunge with rotation dumbbell|e
+situppress|Sit up and press|d|52|cfull|1|situppress|sb|Sit up slowly, then press overhead|sit up to overhead press
+sprawl|Squat to plank|n|457|cfull|1|sprawl|w|Hands down, step back to a plank, step in, stand|squat thrust step back
+squatcurl|Squat, curl and press|d|412|cfull|2|squatcurl|ks|Squat, curl as you stand, then press|squat curl press
+steppress|Step up and press|d|42|cfull|2|steppress|ks|Step onto the bench, stand tall, then press|step up to overhead press|e
 inchworm|Inchworm|n|0245|warm|1|inchworm|w|Walk your hands out to a plank and back
 worlds|Lunge and open|n|0457|warm|1|worlds||Long lunge, one hand down, reach the other up|world's greatest stretch|e
 circles|Arm circles|n|2|warm|1|circles||Small to big, both ways
@@ -250,7 +270,7 @@ pigeon|Pigeon|n|4|stretch|2|pigeon|k|Front shin across, back leg long|pigeon pos
 const KIT = { n: 'No equipment', d: 'Dumbbells', k: 'Kettlebell', b: 'Barbell', c: 'Cable', m: 'Machine', e: 'Band', o: 'Ball, box or bench', p: 'Pull-up bar', r: 'Cardio machine' };
 const MUSCLES = ['Back', 'Arms', 'Shoulders', 'Chest', 'Legs', 'Core', 'Cardio', 'Agility'];
 const SORE = { s: 'Shoulder', k: 'Knee', w: 'Wrist', b: 'Lower back' };
-const JOBS = { squat: 'Squat', hinge: 'Hip hinge', lunge: 'Lunge', quad: 'Front thigh', ham: 'Back thigh', glute: 'Glutes', calf: 'Calves', hpush: 'Push', chest: 'Chest', vpush: 'Overhead push', delt: 'Shoulders', hpull: 'Row', vpull: 'Pull down', bi: 'Biceps', tri: 'Triceps', grip: 'Grip', core: 'Core hold', rot: 'Core turn', jump: 'Jump', feet: 'Footwork', bal: 'Balance', throw: 'Power', cond: 'Burst', cardio: 'Cardio', warm: 'Warm up', stretch: 'Stretch' };
+const JOBS = { squat: 'Squat', hinge: 'Hip hinge', lunge: 'Lunge', quad: 'Front thigh', ham: 'Back thigh', glute: 'Glutes', calf: 'Calves', hpush: 'Push', chest: 'Chest', vpush: 'Overhead push', delt: 'Shoulders', hpull: 'Row', vpull: 'Pull down', bi: 'Biceps', tri: 'Triceps', grip: 'Grip', core: 'Core hold', rot: 'Core turn', jump: 'Jump', feet: 'Footwork', bal: 'Balance', throw: 'Power', cond: 'Burst', cleg: 'Legs combination', cpush: 'Push combination', cpull: 'Pull combination', cfull: 'Whole-body combination', cardio: 'Cardio', warm: 'Warm up', stretch: 'Stretch' };
 const ALL = {}, LIST = [];
 ROWS.forEach(r => { const [id, name, kit, m, job, lvl, pose, sore = '', how = '', find = '', unit = ''] = r.split('|'), x = { id: id.replace(' ', ''), name, kit, m, job, lvl: +lvl, pose, sore, how, find: find || name, unit }; ALL[x.id] = x; LIST.push(x); });
 /* games and classes, with what they work */
