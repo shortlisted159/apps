@@ -254,7 +254,8 @@ const JOBS = { squat: 'Squat', hinge: 'Hip hinge', lunge: 'Lunge', quad: 'Front 
 const ALL = {}, LIST = [];
 ROWS.forEach(r => { const [id, name, kit, m, job, lvl, pose, sore = '', how = '', find = '', unit = ''] = r.split('|'), x = { id: id.replace(' ', ''), name, kit, m, job, lvl: +lvl, pose, sore, how, find: find || name, unit }; ALL[x.id] = x; LIST.push(x); });
 /* games and classes, with what they work */
-const GAMES = [['Badminton', '24567'], ['Table tennis', '1567'], ['Football', '467'], ['Tennis', '124567'], ['Cricket', '1467'], ['Basketball', '2467'], ['Swimming', '01256'], ['Run', '46'], ['Long walk', '46'], ['Hike', '46'], ['Cycling', '46'], ['Dance', '4567'], ['Yoga', '0245'], ['Boxing', '12567'], ['Gym class', '012345']];
-const out = { ALL, LIST, KIT, MUSCLES, SORE, JOBS, GAMES };
+const GAMES = [['Badminton', '24567'], ['Table tennis', '1567'], ['Football', '467'], ['Tennis', '124567'], ['Cricket', '1467'], ['Basketball', '2467'], ['Swimming', '01256'], ['Run', '46'], ['Long walk', '46'], ['Hike', '46'], ['Cycling', '46'], ];
+const CLASSES = [['Strength class', '012345'], ['Cardio or HIIT class', '4567'], ['Dance fitness', '4567'], ['Yoga', '0245'], ['Pilates', '0457'], ['Boxing', '12567'], ['Spin', '46'], ['Other class', '012345']];
+const out = { ALL, LIST, KIT, MUSCLES, SORE, JOBS, GAMES, CLASSES };
 if (typeof module !== 'undefined' && module.exports) module.exports = out; else root.Moves = out;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -18,6 +18,8 @@ A workout plan for one or two people that waits for you.
 ## How the plan is built
 Every workout is a list of jobs (squat, row, footwork, balance and so on). `plan.js` fills each job with a move that fits the person's equipment, experience, likes and sore spots. A move stays for about four rounds, so there is time to get better at it.
 
+Say how many of your workouts are classes and the gym days that are left each cover the whole body. A long class or game makes the next gym day one set shorter.
+
 Someone new who wants to lose weight gets simple moves with free weights or none, no jumps, easy cardio, and one set fewer for the first six workouts. The aim is to come back.
 
 The amounts follow the 2026 American College of Sports Medicine review: every big muscle about twice a week, and around ten sets a week for growth. Active minutes are measured against the World Health Organization's 150 to 300. It is general guidance, not medical advice, and it does not count food.

@@ -12,11 +12,14 @@ const W = {
   L1: ['Full body', 'squat hpush hpull hinge core cond rot'], L2: ['Quick feet and core', 'feet lunge jump rot bal core glute'], L3: ['Upper body', 'vpull hpush delt hpull tri core bi'], L4: ['Legs and balance', 'hinge lunge glute bal calf core ham'], L5: ['Long and easy', 'core glute bal delt rot'],
   A: ['Full body A', 'squat hpush hpull ham delt bi core'], B: ['Full body B', 'hinge vpull vpush lunge chest tri calf'], P: ['Power and games', 'jump throw squat hpull rot feet grip'], U1: ['Upper body, heavy', 'hpush hpull vpush vpull bi tri delt'], D1: ['Legs, heavy', 'squat hinge lunge ham calf core quad'], U2: ['Upper body, more', 'vpull chest hpull delt hpush tri bi'], D2: ['Legs, more', 'lunge glute squat ham calf rot quad'],
   F1: ['Full body', 'squat hpush hpull core feet delt glute'], F2: ['Move and carry', 'hinge vpull vpush grip bal rot calf'], F3: ['Light and quick', 'lunge chest hpull jump cond core bi'],
+  C2: ['Full body, part two', 'lunge vpull vpush hinge glute rot delt'],
   T1: ['Together: full body', 'squat hpush hpull feet core delt'], T2: ['Together: pull and power', 'hinge vpull throw vpush rot bal'], T3: ['Together: legs and court', 'lunge chest hpull glute jump core'] };
 const GOALS = { lean: 'Lose weight and tone up', muscle: 'Build muscle', fit: 'Stay fit' };
 const LINE = { lean: { 2: 'L1 L2', 3: 'L1 L2 L3', 4: 'L1 L2 L3 L4', 5: 'L1 L2 L3 L4 L5', 6: 'L1 L2 L3 L4 L5 F3' }, muscle: { 2: 'A B', 3: 'A B P', 4: 'U1 D1 U2 P', 5: 'U1 D1 P U2 D2', 6: 'U1 D1 P U2 D2 F3' }, fit: { 2: 'F1 F2', 3: 'F1 F2 F3', 4: 'F1 F2 F3 L4', 5: 'F1 F2 F3 L4 L5', 6: 'F1 F2 F3 L4 L5 P' } };
 const TOGETHER = ['T1', 'T2', 'T3'];
-const lineOf = p => LINE[p.goal][p.days].split(' ');
+/* Classes fill some of the week. The gym days left over each work the whole body, so nothing is missed */
+const gymDays = p => Math.max(1, p.days - p.classes), MIXED = { lean: ['L1', 'L1 C2', 'L1 C2 L2'], muscle: ['A'], fit: ['F1'] };
+const lineOf = p => ((p.classes && MIXED[p.goal][gymDays(p) - 1]) || LINE[p.goal][Math.max(2, gymDays(p))]).split(' ');
 const BIG = 'squat hinge lunge hpush vpush hpull vpull'.split(' ');
 /* sets and reps for one job, by goal */
 function dose(p, x, easy) {
@@ -30,7 +33,7 @@ function dose(p, x, easy) {
 const amount = (x, d) => { const u = { '': '', e: ' each side', s: ' s', x: ' s each side', m: ' min' }[x.unit]; return (d[0] > 1 ? d[0] + ' × ' : '') + d[1] + u; };
 
 /* ---------- people ---------- */
-const person = (o = {}) => ({ name: '', goal: 'lean', days: 4, time: 45, lvl: 1, kit: 'ndkbcmeopr', games: true, sore: '', colour: 0, fav: {}, nah: {}, log: {}, kg: {}, tests: {}, line: 0, pick: null, ...o });
+const person = (o = {}) => ({ name: '', goal: 'lean', days: 4, classes: 0, time: 45, lvl: 1, kit: 'ndkbcmeopr', games: true, sore: '', colour: 0, fav: {}, nah: {}, log: {}, kg: {}, tests: {}, line: 0, pick: null, ...o });
 const fresh = () => ({ v: 2, rev: 0, at: 0, on: 0, both: false, sound: true, rest: 60, setup: false, people: [] });
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o), num = (x, lo, hi, d = lo) => Number.isFinite(+x) ? Math.min(hi, Math.max(lo, +x)) : d;
 const okDay = d => Number.isInteger(+d) && +d > 10000 && +d < 60000;
@@ -38,7 +41,7 @@ const okDay = d => Number.isInteger(+d) && +d > 10000 && +d < 60000;
 function clean(raw) {
   if (!isObj(raw) || !Array.isArray(raw.people)) return null; const s = fresh();
   s.rev = num(raw.rev, 0, 1e12); s.at = num(raw.at, 0, 1e14); s.sound = raw.sound !== false; s.rest = [0, 45, 60, 90, 120].includes(raw.rest) ? raw.rest : 60;
-  s.people = raw.people.slice(0, 2).filter(isObj).map(q => { const p = person(); p.name = String(q.name ?? '').slice(0, 20); if (GOALS[q.goal]) p.goal = q.goal; p.days = Math.round(num(q.days, 2, 6, 4)); if ([30, 45, 60].includes(q.time)) p.time = q.time; p.lvl = Math.round(num(q.lvl, 1, 3, 1)); p.kit = 'n' + [...'dkbcmeopr'].filter(k => String(q.kit ?? 'dkbcmeopr').includes(k)).join(''); p.games = q.games !== false; p.sore = [...'skwb'].filter(k => String(q.sore ?? '').includes(k)).join(''); p.colour = Math.round(num(q.colour, 0, 5)); p.line = Math.round(num(q.line, 0, 1e6));
+  s.people = raw.people.slice(0, 2).filter(isObj).map(q => { const p = person(); p.name = String(q.name ?? '').slice(0, 20); if (GOALS[q.goal]) p.goal = q.goal; p.days = Math.round(num(q.days, 2, 6, 4)); p.classes = Math.round(num(q.classes, 0, Math.min(3, p.days - 1), 0)); if ([30, 45, 60].includes(q.time)) p.time = q.time; p.lvl = Math.round(num(q.lvl, 1, 3, 1)); p.kit = 'n' + [...'dkbcmeopr'].filter(k => String(q.kit ?? 'dkbcmeopr').includes(k)).join(''); p.games = q.games !== false; p.sore = [...'skwb'].filter(k => String(q.sore ?? '').includes(k)).join(''); p.colour = Math.round(num(q.colour, 0, 5)); p.line = Math.round(num(q.line, 0, 1e6));
     for (const k of ['fav', 'nah']) if (isObj(q[k])) for (const id in q[k]) if (Object.hasOwn(ALL, id) && q[k][id]) p[k][id] = 1;
     if (isObj(q.kg)) for (const id in q.kg) if (Object.hasOwn(ALL, id) && isObj(q.kg[id])) for (const d in q.kg[id]) if (okDay(d) && q.kg[id][d] > 0 && q.kg[id][d] <= 400) (p.kg[id] ??= {})[d] = Math.round(q.kg[id][d] * 2) / 2;
     if (isObj(q.tests)) for (const d in q.tests) if (okDay(d) && isObj(q.tests[d])) { const t = {}; for (const k of TESTS.map(t => t[0])) if (q.tests[d][k] >= 0 && q.tests[d][k] <= 999) t[k] = Math.round(+q.tests[d][k]); if (Object.keys(t).length) p.tests[d] = t; }
@@ -64,7 +67,9 @@ function choose(ps, job, seed, used, skip = 0) {
 }
 const EASE = 10; // this many days away and the first workout back is one set shorter
 const lastDay = (p, day) => Math.max(-1, ...Object.keys(p.log).map(Number).filter(d => d < day && trained(p, d)));
-const gentle = (p, day) => { const n = Object.keys(p.log).filter(d => +d < day && p.log[d].k && trained(p, +d)).length, l = lastDay(p, day); return p.lvl === 1 && n < (p.goal === 'lean' ? 6 : 3) ? 'new' : l > 0 && day - l > EASE ? 'back' : ''; };
+/* a long class or game today or yesterday */
+const hard = (p, day) => [day, day - 1].some(d => (p.log[d]?.act ?? []).some(a => a.min >= 40 && a.m.includes('4')));
+const gentle = (p, day) => { const n = Object.keys(p.log).filter(d => +d < day && p.log[d].k && trained(p, +d)).length, l = lastDay(p, day); return p.lvl === 1 && n < (p.goal === 'lean' ? 6 : 3) ? 'new' : l > 0 && day - l > EASE ? 'back' : hard(p, day) ? 'class' : ''; };
 /* one workout for one person, or a shared one for two. Returns the ids in order. */
 function build(ps, k, day, me = 0) {
   const p = ps[me], shared = k[0] === 'T' && ps.length > 1, all = shared ? ps : [p], block = Math.floor(rounds(p, k, day) / 4), used = new Set(), out = [], put = x => x && out.push(x.id), time = Math.min(...all.map(q => q.time)), n = time === 30 ? 4 : time === 45 ? 5 : 7;
@@ -120,6 +125,6 @@ function week(p, start) {
 }
 const TESTS = [['push', 'Push-ups in a row', 'Knees down is fine. Use the same kind each time', 'reps'], ['stand', 'Sit to stand in 30 seconds', 'Arms crossed, a chair against a wall', 'reps'], ['hop', 'Side hops in 20 seconds', 'Both feet, over a line', 'hops'], ['bal', 'One-leg balance, eyes closed', 'Your weaker leg, near a wall. Stop at 60', 'seconds']];
 const video = x => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(x.find + ' exercise form');
-const out = { dayOf, weekday, weekStart, say, W, GOALS, LINE, TOGETHER, lineOf, dose, amount, person, fresh, clean, build, day, trained, open, set, finish, rest, act, unact, swap, addMove, HEAVY, stepOf, kgOf, setKg, nudge, week, TESTS, video, keyFor, nextKey, allowed, gentle, lastDay };
+const out = { dayOf, weekday, weekStart, say, W, GOALS, LINE, TOGETHER, lineOf, dose, amount, person, fresh, clean, build, day, trained, open, set, finish, rest, act, unact, swap, addMove, gymDays, HEAVY, stepOf, kgOf, setKg, nudge, week, TESTS, video, keyFor, nextKey, allowed, gentle, lastDay };
 if (typeof module !== 'undefined' && module.exports) module.exports = out; else root.Plan = out;
 })(typeof window !== 'undefined' ? window : globalThis);
