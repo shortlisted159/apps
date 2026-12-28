@@ -62,6 +62,7 @@ function work(birth) {
 }
 const h = (t, a, ...k) => { const n = document.createElement(t); for (const i in a || {}) if (i === 'html') n.innerHTML = a[i]; else if (i.startsWith('on')) n[i] = a[i]; else if (a[i] != null) n.setAttribute(i, a[i]); n.append(...k.flat().filter(x => x != null && x !== false)); return n; };
 let cur = null;
+const hit = e => { try { window.Relay && Relay.hit(e); } catch (x) {} }; // a count only, never the date
 function show(c) {
   cur = c; const s = c.star, P = pal(s), D = document.documentElement.style; [['--pg', P.pg], ['--tx', P.ink], ['--ac', P.ac], ['--ai', P.ai]].forEach(x => D.setProperty(...x)); document.querySelector('meta[name=theme-color]').content = P.pg;
   $('ask').hidden = true; $('res').hidden = false; $('post').innerHTML = poster(c); const T = $('txt'), days = (NOW - c.birth) / 864e5, seen = new Date(NOW - s.ly * YEAR), pass = STARS.slice(0, c.i + 1).reverse(), wait = c.next ? c.next.ly - c.age : 0;
@@ -89,11 +90,11 @@ async function render(c) {
   const [a, j] = await Promise.all([b64('josefin-700.woff2'), b64('jost.woff2')]), svg = poster(c, `@font-face{font-family:Josefin;src:url(${a});font-weight:700}@font-face{font-family:Jost;src:url(${j});font-weight:100 900}`), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   try { const im = new Image(); im.src = url; await im.decode().catch(() => new Promise((y, n) => { im.onload = y; im.onerror = n; })); const v = document.createElement('canvas'); v.width = 1080; v.height = 1350; const g = v.getContext('2d'); g.drawImage(im, 0, 0, 1080, 1350); await new Promise(r => setTimeout(r, 120)); g.drawImage(im, 0, 0, 1080, 1350); return await new Promise(r => v.toBlob(r, 'image/png')); } finally { URL.revokeObjectURL(url); }
 }
-async function card() { const b = $('saveCard'); b.disabled = true; try { const blob = await render(cur), d = await window.claude.use('downloads'); await d.save({ filename: `birth-star-${cur.star.n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`, data: blob }); toast('Poster saved.'); } catch (e) { toast(e && e.code === 'declined' ? 'Not saved.' : 'Could not save here. Take a screenshot of the poster instead.'); } finally { b.disabled = false; } }
+async function card() { const b = $('saveCard'); b.disabled = true; try { const blob = await render(cur), d = await window.claude.use('downloads'); await d.save({ filename: `birth-star-${cur.star.n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`, data: blob }); toast('Poster saved.'); hit('share'); } catch (e) { toast(e && e.code === 'declined' ? 'Not saved.' : 'Could not save here. Take a screenshot of the poster instead.'); } finally { b.disabled = false; } }
 async function link() {
   const url = location.origin + location.pathname + '#' + iso(cur.birth), t = `The light from my first day ${cur.young ? 'is on its way to' : 'has reached'} ${cur.star.n}. Which star is yours?`;
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Birth Star', text: t, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(t + ' ' + url); toast('Link copied. It opens on this star, and it does show the birth date.'); } catch (e) { toast('Copying is blocked here. The link is ' + url); }
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Birth Star', text: t, url }); hit('share'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(t + ' ' + url); toast('Link copied. It opens on this star, and it does show the birth date.'); hit('share'); } catch (e) { toast('Copying is blocked here. The link is ' + url); }
 }
 function cal() {
   const n = cur.next, d = new Date(+cur.birth + n.ly * YEAR), f = x => iso(x).replace(/-/g, ''), t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Birth Star//EN', 'BEGIN:VEVENT', `UID:${f(d)}-${n.n.replace(/\W/g, '')}@birth-star`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${f(d)}`, `DTEND;VALUE=DATE:${f(new Date(+d + 864e5))}`, `SUMMARY:My birthday light reaches ${n.n}`, `DESCRIPTION:Around now the light from the day you were born reaches ${n.n}\\, ${n.ly} light years away in ${CONS[n.c].n}.`, 'BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:Look up tonight', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'), a = h('a', { href: URL.createObjectURL(new Blob([t], { type: 'text/calendar' })), download: 'birth-star.ics' });
@@ -112,7 +113,7 @@ function go(v) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''), E = t => { $('err').textContent = t; dob.focus(); return false; }; if (!m) return E('Pick a full date: day, month and year.');
   const b = new Date(+m[1], m[2] - 1, +m[3], 12); if (b.getMonth() !== m[2] - 1) return E('That day does not exist. Check the month.'); if (iso(b) > iso(NOW)) return E('That date has not happened yet.'); if (+m[1] < 1905) return E('Pick a year from 1905 on. The star list ends after that.'); $('err').textContent = ''; return b;
 }
-$('form').addEventListener('submit', e => { e.preventDefault(); const b = go(dob.value); if (!b) return; const c = work(+b > +NOW ? NOW : b); history.pushState({ star: 1 }, ''); (document.fonts ? document.fonts.load('700 100px Josefin').catch(() => 0) : Promise.resolve()).then(() => show(c)); });
+$('form').addEventListener('submit', e => { e.preventDefault(); const b = go(dob.value); if (!b) return; const c = work(+b > +NOW ? NOW : b); history.pushState({ star: 1 }, ''); (document.fonts ? document.fonts.load('700 100px Josefin').catch(() => 0) : Promise.resolve()).then(() => show(c)); hit('finish'); });
 if (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)) { dob.value = location.hash.slice(1); if (dob.value) { $('intro').textContent = 'Someone found your star and sent it to you. The date is filled in already.'; document.querySelector('#form .btn').textContent = 'Show me my star'; } }
 window.BS = { work, STARS, poster, show, render };
 })();
