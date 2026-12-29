@@ -23,6 +23,12 @@ Classes fill part of the week, so with up to three gym days the upper body is on
 
 The amounts follow the 2026 American College of Sports Medicine review: every big muscle about twice a week, and around ten sets a week for growth. Active minutes are measured against the World Health Organization's 150 to 300. It is general guidance, not medical advice, and it does not count food.
 
+A day off or a class leaves the next workout waiting. It is never skipped.
+
+Period days can be marked, with how you feel. As usual changes nothing, a bit low takes out jumps and one set, and cramps swap in a gentle day while the workout waits. This goes by symptoms and not by the calendar, because [a 2026 review](https://link.springer.com/article/10.1007/s40279-026-02459-8) found strength changes little through the cycle. After two periods the app guesses the next. It all stays on the phone.
+
+Cardio gets two minutes longer every six workouts, up to six extra, and after twelve workouts a stamina and mobility day joins the line.
+
 ## Where things are
 | | |
 |---|---|
