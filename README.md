@@ -9,7 +9,7 @@ Sixteen small web apps. Each folder is one app with its own address and its own 
 | [Horizon](horizon/) | The view from a ship beside a black hole. | [open](https://horizon-bice-iota.vercel.app) |
 | [UPI QR designer](qr-designer/) | A payment card for your counter that still scans. | [open](https://qr-designer-omega.vercel.app) |
 | [Grain](grain/) | The personality test for people who hate personality tests. | [open](https://grain-mocha-nu.vercel.app) |
-| [Gym Buddy](gym-buddy/) | A workout plan for two that waits for you. | [open](https://two-lane-gym.vercel.app) |
+| [Gym Buddy](gym-buddy/) | Workouts you follow one move at a time, a log for every set, and Indian meals. For one person or two. | [open](https://two-lane-gym.vercel.app) |
 | [Expiry Day](expiry-day/) | A trading terminal for one option week, with pretend money. | [open](https://expiry-day.vercel.app) |
 | [Axiom](axiom/) | Mental maths games on an old calculator. | [open](https://play-axiom.vercel.app) |
 | [Polymath](polymath/) | A card catalogue of ideas, a long read behind each one, and a card on anything you ask for. | [open](https://polymath-cards.vercel.app) |
