@@ -7,7 +7,9 @@ A workout plan for one or two people that waits for you.
 ![Gym Buddy on a computer and a phone](../docs/gym-buddy.jpg)
 
 ## What it does
-- 261 moves, 20 of them combinations like a squat into a press, each with two plain cues, a video search and a figure that shows it. She waits at every step, you can tap a step to stop on it, and drag to see her from any side. Yellow is where you should feel it
+- 261 moves, 20 of them combinations like a squat into a press, each with two plain cues, a video search and a figure that shows it. She waits at every step, you can tap a step to stop on it, and drag to see her from any side. Red is where you should feel it
+- Tap Start and it shows one move at a time. Holds and drills count down by themselves, rest is timed, and it moves on when you finish
+- Every part of the body has its own colour, so you can see from the week strip that each day is different. Light or dark, or whatever the phone uses
 - Pick a goal (lose weight and tone up, build muscle, stay fit), how often you can go and how long you have
 - Workouts wait in a line. Take a day off and the next one is still next. After ten days away, the first one back is a set shorter
 - Two people can train together from one list. Each gets their own reps, sets and weights

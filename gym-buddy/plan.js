@@ -41,13 +41,13 @@ const amount = (x, d) => { const u = { '': '', e: ' each side', s: ' s', x: ' s 
 
 /* ---------- people ---------- */
 const person = (o = {}) => ({ name: '', goal: 'lean', days: 4, classes: 0, time: 45, lvl: 1, kit: 'ndkbcmeopr', games: true, sore: '', colour: 0, fav: {}, nah: {}, log: {}, kg: {}, reps: {}, body: {}, food: Food.blank(), eat: {}, tests: {}, line: 0, pick: null, track: false, per: {}, ...o });
-const fresh = () => ({ v: 2, rev: 0, at: 0, on: 0, both: false, sound: true, rest: 60, setup: false, people: [] });
+const fresh = () => ({ v: 2, rev: 0, at: 0, on: 0, both: false, sound: true, rest: 60, look: 'auto', setup: false, people: [] });
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o), num = (x, lo, hi, d = lo) => Number.isFinite(+x) ? Math.min(hi, Math.max(lo, +x)) : d;
 const okDay = d => Number.isInteger(+d) && +d > 10000 && +d < 60000;
 /* whatever is read from the phone or a file comes through here: damaged parts are dropped, the rest is kept */
 function clean(raw) {
   if (!isObj(raw) || !Array.isArray(raw.people)) return null; const s = fresh();
-  s.rev = num(raw.rev, 0, 1e12); s.at = num(raw.at, 0, 1e14); s.sound = raw.sound !== false; s.rest = [0, 45, 60, 90, 120].includes(raw.rest) ? raw.rest : 60;
+  s.rev = num(raw.rev, 0, 1e12); s.at = num(raw.at, 0, 1e14); s.sound = raw.sound !== false; if (['light', 'dark'].includes(raw.look)) s.look = raw.look; s.rest = [0, 45, 60, 90, 120].includes(raw.rest) ? raw.rest : 60;
   s.people = raw.people.slice(0, 2).filter(isObj).map(q => { const p = person(); p.name = String(q.name ?? '').slice(0, 20); if (GOALS[q.goal]) p.goal = q.goal; p.days = Math.round(num(q.days, 2, 6, 4)); p.classes = Math.round(num(q.classes, 0, Math.min(3, p.days - 1), 0)); if ([30, 45, 60].includes(q.time)) p.time = q.time; p.lvl = Math.round(num(q.lvl, 1, 3, 1)); p.kit = 'n' + [...'dkbcmeopr'].filter(k => String(q.kit ?? 'dkbcmeopr').includes(k)).join(''); p.games = q.games !== false; p.sore = [...'skwb'].filter(k => String(q.sore ?? '').includes(k)).join(''); p.colour = Math.round(num(q.colour, 0, 5)); p.line = Math.round(num(q.line, 0, 1e6));
     for (const k of ['fav', 'nah']) if (isObj(q[k])) for (const id in q[k]) if (Object.hasOwn(ALL, id) && q[k][id]) p[k][id] = 1;
     if (isObj(q.kg)) for (const id in q.kg) if (Object.hasOwn(ALL, id) && isObj(q.kg[id])) for (const d in q.kg[id]) if (okDay(d) && q.kg[id][d] > 0 && q.kg[id][d] <= 400) (p.kg[id] ??= {})[d] = Math.round(q.kg[id][d] * 2) / 2;
